@@ -3,6 +3,28 @@
 Android tabletler ve Samsung DeX için **masaüstü sınıfı** Jetpack Compose arayüz kiti. Nağmedar'ın
 arayüzünden çıkarıldı. Klavye, fare, sağ tık ve dokunmatik aynı uygulamada birlikte çalışır.
 
+<p align="center">
+  <img src="kit/src/test/screenshots/tablet-workstation-light.png" width="58%" alt="Tablette iş istasyonu: yan ray, tablo ve ayrıntı paneli">
+  <img src="kit/src/test/screenshots/phone-glass-dark.png" width="19%" alt="Telefonda buzlu cam çubuklar">
+  <img src="kit/src/test/screenshots/settings-compact-light.png" width="19%" alt="Telefonda hazır ayar ekranı">
+</p>
+<p align="center">
+  <img src="kit/src/test/screenshots/palette-dark-dex.png" width="49%" alt="DeX'te komut paleti (Ctrl+K)">
+  <img src="kit/src/test/screenshots/editor-dark-pointer.png" width="49%" alt="Kod düzenleyici bileşeni">
+</p>
+<p align="center">
+  <img src="kit/src/test/screenshots/components-light.png" width="98%" alt="Bileşenler ve durumları: olağan, üzerinde, odakta, basılı">
+</p>
+
+<sub>Görseller kitin örnek uygulamasından, CI'ın karşılaştırdığı referans ekran görüntüleridir.</sub>
+
+<details>
+<summary>English summary</summary>
+
+desktop-kit is a Jetpack Compose UI kit for desktop-class Android apps on tablets and Samsung DeX, and it scales down to phones. Touch, keyboard, mouse and right-click work together in the same app. It provides an adaptive shell (bottom bar on phones, side rail on tablets, menu bar and sidebar on DeX), two densities that switch with the input device, light, dark and OLED themes, its own components (no Material), a command palette, drag and drop, a code editor, and Turkish and English strings. Contrast, text scaling and screen-reader names are checked by tests. It is distributed through JitPack under Apache-2.0.
+
+</details>
+
 - **Uyarlanabilir kabuk:** dar pencerede alt çubuk, orta genişlikte yan ray, DeX ve büyük
   ekranda menü çubuğu ile daraltılabilir kenar çubuğu. Pencere boyutu değişince açık ekran, geri
   yığını ve kaydırma konumu korunur. Sığmayan ekranlar otomatik bir **"Daha fazla"** ekranında listelenir.
@@ -44,6 +66,12 @@ arayüzünden çıkarıldı. Klavye, fare, sağ tık ve dokunmatik aynı uygulam
 - **Hazır ekranlar:** sayfa başlığı, boş durum veya "yakında" ekranı, görünüm, giriş ve kısayol
   ayar bölümleri.
 - **Türkçe ve İngilizce** metinler kitin içinde gelir.
+
+## Bu kitle kurulan uygulamalar
+
+- [Kitap Bulucu](https://github.com/hesaplarimdijital-coder/kitapbulucu): iki Excel dosyasında duran aile kitaplığında arama.
+- [Soulseek+](https://github.com/hesaplarimdijital-coder/soulseekplus): telefon, tablet ve DeX için Soulseek istemcisi.
+- [Nağmedar](https://github.com/hesaplarimdijital-coder/vlc-android): kitin çıktığı müzik, podcast ve radyo oynatıcısı; kitin parçalarının uyarlanmış kopyalarını taşır.
 
 ## Kurulum
 
@@ -962,6 +990,8 @@ Column(Modifier.fillMaxSize()) {
   Actions çıktısı olarak indirilebilir. Çekme isteklerinde görüntüler `ci/screenshots-pr-<numara>`, derleme çıktısı
   ve test sonuçları `ci/logs-pr-<numara>` dalına konur. Görünüm bilerek değiştiyse yeni görüntüleri
   `kit/src/test/screenshots` altına kopyalayıp gönder.
+- Kitin kodu yapay zekâ kodlama ajanlarıyla yazılır; ürün ve tasarım kararları ile kabul testleri depo sahibine
+  aittir. Depoda 630'dan fazla otomatik test ve 70 referans ekran görüntüsü var.
 
 ## Sürüm yayınlamak
 
