@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.SwipeActionsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:03.115Z" hostname="runnervmee2he" time="0.211">
+  <properties/>
+  <testcase name="aShortSlideComesBackAndDoesNothing" classname="desktopkit.components.SwipeActionsTest" time="0.078"/>
+  <testcase name="aLongSlideTowardTheEndArchives" classname="desktopkit.components.SwipeActionsTest" time="0.064"/>
+  <testcase name="theMouseDoesNotSwipeButTalkBackHasTheActions" classname="desktopkit.components.SwipeActionsTest" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

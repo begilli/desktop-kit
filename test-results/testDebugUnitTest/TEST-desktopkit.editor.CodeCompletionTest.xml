@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.CodeCompletionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:05.078Z" hostname="runnervmee2he" time="1.187">
+  <properties/>
+  <testcase name="aTapChoosesOnTouch" classname="desktopkit.editor.CodeCompletionTest" time="0.43"/>
+  <testcase name="theArrowsMoveAndTabChooses" classname="desktopkit.editor.CodeCompletionTest" time="0.151"/>
+  <testcase name="enterAfterAWordThatIsAlreadyTheOnlyItemBreaksTheLine" classname="desktopkit.editor.CodeCompletionTest" time="0.081"/>
+  <testcase name="typingAWordOpensTheListAndTheLettersNarrowIt" classname="desktopkit.editor.CodeCompletionTest" time="0.144"/>
+  <testcase name="theWordAfterTheCursorIsReplacedToo" classname="desktopkit.editor.CodeCompletionTest" time="0.052"/>
+  <testcase name="enterChoosesTheHighlightedItemAsOneUndoStep" classname="desktopkit.editor.CodeCompletionTest" time="0.072"/>
+  <testcase name="withoutLiveCompletionOnlyCtrlSpaceOrTheAppOpensIt" classname="desktopkit.editor.CodeCompletionTest" time="0.08"/>
+  <testcase name="enterOrTabOnTheItemThatIsAlreadyTheWordGoOnToTheText" classname="desktopkit.editor.CodeCompletionTest" time="0.085"/>
+  <testcase name="escapeClosesTheListForTheRestOfTheWord" classname="desktopkit.editor.CodeCompletionTest" time="0.085"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

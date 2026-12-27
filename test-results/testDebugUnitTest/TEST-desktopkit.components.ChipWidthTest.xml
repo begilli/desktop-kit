@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.ChipWidthTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:57:38.342Z" hostname="runnervmee2he" time="4.22">
+  <properties/>
+  <testcase name="aPhonesChipWithAnIconKeepsItsWidthFrameByFrame" classname="desktopkit.components.ChipWidthTest" time="4.106"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

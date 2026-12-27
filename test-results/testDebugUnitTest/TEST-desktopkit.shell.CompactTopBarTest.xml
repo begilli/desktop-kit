@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.shell.CompactTopBarTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:32.870Z" hostname="runnervmee2he" time="0.595">
+  <properties/>
+  <testcase name="widthClassIsProvided" classname="desktopkit.shell.CompactTopBarTest" time="0.048"/>
+  <testcase name="aPageCanShowItsBarOnTheRail" classname="desktopkit.shell.CompactTopBarTest" time="0.058"/>
+  <testcase name="aLeftScreensBarGivesWayAtOnce" classname="desktopkit.shell.CompactTopBarTest" time="0.071"/>
+  <testcase name="defaultTransitionsKeepState" classname="desktopkit.shell.CompactTopBarTest" time="0.095"/>
+  <testcase name="compactShowsBackTitleActionsAndOverflow" classname="desktopkit.shell.CompactTopBarTest" time="0.072"/>
+  <testcase name="compactSystemBackCallsOnBack" classname="desktopkit.shell.CompactTopBarTest" time="0.043"/>
+  <testcase name="expandedIsUnchanged" classname="desktopkit.shell.CompactTopBarTest" time="0.045"/>
+  <testcase name="lastComposedWinsAndLeavingRestores" classname="desktopkit.shell.CompactTopBarTest" time="0.095"/>
+  <testcase name="theSameTitleDoesNotFadeWhenTheBackButtonComes" classname="desktopkit.shell.CompactTopBarTest" time="0.046"/>
+  <testcase name="overflowKeepsPrimaryActionsInTheBar" classname="desktopkit.shell.CompactTopBarTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

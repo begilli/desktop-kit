@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.shell.DetailGestureAgainTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:33.468Z" hostname="runnervmee2he" time="0.217">
+  <properties/>
+  <testcase name="aSecondGestureAfterACancelledOneStillFliesTheCard" classname="desktopkit.shell.DetailGestureAgainTest" time="0.074"/>
+  <testcase name="widerUpTheBackGestureShrinksTheDetailOverTheShadeAsBefore" classname="desktopkit.shell.DetailGestureAgainTest" time="0.039"/>
+  <testcase name="aDetailReEmittedUnderItsKeyShowsItsLatestObject" classname="desktopkit.shell.DetailGestureAgainTest" time="0.102"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

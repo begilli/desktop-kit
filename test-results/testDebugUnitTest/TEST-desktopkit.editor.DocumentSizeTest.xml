@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.DocumentSizeTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:15.776Z" hostname="runnervmee2he" time="0.293">
+  <properties/>
+  <testcase name="anEditThatChangesEveryLaterStatePaysForTheViewOnly" classname="desktopkit.editor.DocumentSizeTest" time="0.22"/>
+  <testcase name="aKeystrokeCostsTheSameInALongDocument" classname="desktopkit.editor.DocumentSizeTest" time="0.073"/>
+  <system-out><![CDATA[DocumentSizeTest: state-changing edit: lines 0-100 at once (median)               122.9 µs
+DocumentSizeTest: state-changing edit: lines 0-100 at once (fastest)               69.1 µs
+DocumentSizeTest: state-changing edit: slices for the other ~4,900 lines (median)        2.0 
+DocumentSizeTest: state-changing edit: the longest slice (budget 4 ms)             42.3 ms
+DocumentSizeTest: line index of the whole document                                  0.4 ms
+DocumentSizeTest: tokenizing all 5,000 lines (cold)                                 5.2 ms
+DocumentSizeTest: one keystroke in the middle (index, tokens, history)             15.0 µs
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.shell.KeyboardDismissTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:36.484Z" hostname="runnervmee2he" time="1.146">
+  <properties/>
+  <testcase name="aMouseWheelKeepsTheField" classname="desktopkit.shell.KeyboardDismissTest" time="0.197"/>
+  <testcase name="aTapElsewhereClosesTheKeyboard" classname="desktopkit.shell.KeyboardDismissTest" time="0.115"/>
+  <testcase name="aTapOnASendButtonKeepsTheKeyboard" classname="desktopkit.shell.KeyboardDismissTest" time="0.111"/>
+  <testcase name="withAKeyboardCoverTypingGoesOn" classname="desktopkit.shell.KeyboardDismissTest" time="0.17"/>
+  <testcase name="aScrollClosesTheKeyboard" classname="desktopkit.shell.KeyboardDismissTest" time="0.138"/>
+  <testcase name="aTapOnAnotherFieldMovesTheFocusThere" classname="desktopkit.shell.KeyboardDismissTest" time="0.111"/>
+  <testcase name="withoutTheOnScreenKeyboardTheFieldKeepsTheFocus" classname="desktopkit.shell.KeyboardDismissTest" time="0.143"/>
+  <testcase name="aScrollInsideALongFieldKeepsTheKeyboard" classname="desktopkit.shell.KeyboardDismissTest" time="0.159"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

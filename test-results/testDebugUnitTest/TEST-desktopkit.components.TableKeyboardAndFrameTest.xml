@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.TableKeyboardAndFrameTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-27T08:58:03.330Z" hostname="runnervmee2he" time="0.255">
+  <properties/>
+  <testcase name="aFrameSelectsTheRowsItTouchesAndEscPutsTheSelectionBack" classname="desktopkit.components.TableKeyboardAndFrameTest" time="0.077"/>
+  <testcase name="tabLeavesALongTableAtOnceAndItsStarsAreNoStops" classname="desktopkit.components.TableKeyboardAndFrameTest" time="0.059"/>
+  <testcase name="aFrameWithoutCtrlOrShiftReplacesTheSelection" classname="desktopkit.components.TableKeyboardAndFrameTest" time="0.059"/>
+  <testcase name="theRowsAreOneTabStopAndTheKeysMoveAmongThem" classname="desktopkit.components.TableKeyboardAndFrameTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
