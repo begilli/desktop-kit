@@ -4,13 +4,16 @@ Android tabletler ve Samsung DeX için **masaüstü sınıfı** Jetpack Compose 
 arayüzünden çıkarıldı. Klavye, fare, sağ tık ve dokunmatik aynı uygulamada birlikte çalışır.
 
 <p align="center">
-  <img src="kit/src/test/screenshots/tablet-workstation-light.png" width="58%" alt="Tablette iş istasyonu: yan ray, tablo ve ayrıntı paneli">
+  <img src="kit/src/test/screenshots/dex-workstation-dark.png" width="74%" alt="DeX'te iş istasyonu: kenar çubuğu, tablo, ayrıntı paneli ve oynatıcı çubuğu">
   <img src="kit/src/test/screenshots/phone-glass-dark.png" width="19%" alt="Telefonda buzlu cam çubuklar">
-  <img src="kit/src/test/screenshots/settings-compact-light.png" width="19%" alt="Telefonda hazır ayar ekranı">
 </p>
 <p align="center">
-  <img src="kit/src/test/screenshots/palette-dark-dex.png" width="49%" alt="DeX'te komut paleti (Ctrl+K)">
-  <img src="kit/src/test/screenshots/editor-dark-pointer.png" width="49%" alt="Kod düzenleyici bileşeni">
+  <img src="kit/src/test/screenshots/palette-dark-dex.png" width="70%" alt="DeX'te komut paleti (Ctrl+K)">
+  <img src="kit/src/test/screenshots/palette-dark-phone.png" width="20%" alt="Telefonda aynı arama tam ekran">
+</p>
+<p align="center">
+  <img src="kit/src/test/screenshots/submenu-dex-dark.png" width="70%" alt="DeX'te iç içe açılan menü">
+  <img src="kit/src/test/screenshots/submenu-phone-sheet-dark.png" width="20%" alt="Telefonda aynı menü alttan açılan sayfa olarak">
 </p>
 <p align="center">
   <img src="kit/src/test/screenshots/components-light.png" width="98%" alt="Bileşenler ve durumları: olağan, üzerinde, odakta, basılı">
