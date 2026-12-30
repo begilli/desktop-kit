@@ -229,6 +229,7 @@ private fun TextInputs() {
 @Composable
 private fun Toggles() {
     var on by remember { mutableStateOf(true) }
+    var crossfade by remember { mutableStateOf(true) }
     val formats = remember { mutableStateListOf(true, false, true) }
     val all = when {
         formats.all { it } -> ToggleableState.On
@@ -258,6 +259,15 @@ private fun Toggles() {
             CheckboxRow(label, formats[i], { formats[i] = it }, Modifier.padding(start = 24.dp))
         }
         CheckboxRow("Disabled", checked = false, onCheckedChange = {}, enabled = false)
+        HorizontalRule()
+        // a row says its title, its state and its control; what needs explaining opens under it from the ⓘ
+        SettingRow(
+            "Crossfade",
+            subtitle = if (crossfade) "On: 4 s" else "Off",
+            info = "The next track comes in over the end of the one that is playing. Tracks that follow each other on an album are not crossfaded.",
+        ) {
+            DeskSwitch(checked = crossfade, onCheckedChange = { crossfade = it })
+        }
     }
 }
 
