@@ -1,13 +1,13 @@
-# 2.10.0'a geçiş
+# 2.11.0'a geçiş
 
-Bu rehber kiti kullanan uygulamaları en güncel sürüme, 2.10.0'a taşımak için. 0.1.3'ten gelenler baştan
+Bu rehber kiti kullanan uygulamaları en güncel sürüme, 2.11.0'a taşımak için. 0.1.3'ten gelenler baştan
 başlar; adımlardan sonra [görünümde fark edecekleri](#013ten-gelince-görünümde-fark-edecekleriniz) ayrıca
 yazılı. 1.0.0'dan geçenler 1. adımdan sonra doğrudan [1.0'dan 2.0'a](#10dan-20a) bölümüne atlayabilir. 2.0.0,
-2.1.0, 2.2.0, 2.3.0, 2.4.0, 2.4.1, 2.5.0, 2.8.0 ya da 2.9.0 kullananlar [2.0.0'dan 2.1.0'a](#200dan-210a),
+2.1.0, 2.2.0, 2.3.0, 2.4.0, 2.4.1, 2.5.0, 2.8.0, 2.9.0 ya da 2.10.0 kullananlar [2.0.0'dan 2.1.0'a](#200dan-210a),
 [2.1.0'dan 2.2.0'a](#210dan-220a), [2.2.0'dan 2.3.0'a](#220dan-230a), [2.3.0'dan 2.4.0'a](#230dan-240a),
-[2.4.0'dan 2.4.1'e](#240dan-241e), [2.4.1'den 2.5.0'a](#241den-250a), [2.5.0'dan 2.8.0'a](#250den-280a),
-[2.8.0'dan 2.9.0'a](#280den-290a) ve [2.9.0'dan 2.10.0'a](#290dan-2100a) bölümlerinden yalnızca kendi
-sürümünden sonrakilere bakar.
+[2.4.0'dan 2.4.1'e](#240dan-241e), [2.4.1'den 2.5.0'a](#241den-250a), [2.5.0'dan 2.8.0'a](#250dan-280a),
+[2.8.0'dan 2.9.0'a](#280dan-290a), [2.9.0'dan 2.10.0'a](#290dan-2100a) ve [2.10.0'dan 2.11.0'a](#2100dan-2110a)
+bölümlerinden yalnızca kendi sürümünden sonrakilere bakar.
 
 Sıra şöyle: önce derleme ortamı (kitin kendisi aynı adımları `7845eb5` gönderisinde attı, örnek olarak
 oraya bakılabilir), sonra uygulamanın kendi yazdığı bileşenler kitinkilerle değiştirilir, en son yeni
@@ -15,7 +15,7 @@ oraya bakılabilir), sonra uygulamanın kendi yazdığı bileşenler kitinkilerl
 
 ## 1. Derleme ortamı
 
-| | 0.1.3 uygulamaları | 2.10.0 |
+| | 0.1.3 uygulamaları | 2.11.0 |
 | --- | --- | --- |
 | Android Gradle eklentisi (AGP) | 8.7.3 | 9.4.1 (en az 9.1.1) |
 | Gradle | 8.11.1 | 9.8.2 |
@@ -34,7 +34,7 @@ cihazlar uygulamayı kuramaz. Uygulamalar Play'de olmadığı için başka bir e
 Adımlar:
 
 1. `gradle/wrapper/gradle-wrapper.properties`: `distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.2-bin.zip`
-2. `gradle/libs.versions.toml`: yukarıdaki sürümler ve `desktopKit = "2.10.0"`. En kolayı kitin kendi
+2. `gradle/libs.versions.toml`: yukarıdaki sürümler ve `desktopKit = "2.11.0"`. En kolayı kitin kendi
    `gradle/libs.versions.toml` dosyasındaki sürümleri almak.
 3. AGP 9 Kotlin'i kendisi derler (yerleşik Kotlin). Modüllerden `alias(libs.plugins.kotlin.android)`
    satırını sil, `kotlin.compose` kalsın. Kökteki `build.gradle.kts` dosyasında eklentiyi uygulamadan
@@ -497,3 +497,29 @@ gerekenler:
   `code`'u da verir.
 - **`DesktopKitRoot` ve `DesktopKitTheme`:** içerikten önce `syntax` kancasını aldı (sözdizimi renklerinden birini
   değiştirmek için); içeriği sondaki lambda ile veren çağrılar aynen derlenir.
+
+## 2.10.0'dan 2.11.0'a
+
+Kod değişmeden derlenir (tek istisna aşağıdaki ilk madde); sürümü `2.11.0` yapmak yeter. 2.10.0'a karşı derlenmiş
+başka bir modül (kitaplık) yeniden derlenmelidir. Ne değiştiği [CHANGELOG](CHANGELOG.md#2110-2026-12-30)'da;
+uygulamanın bakması gerekenler:
+
+- **`SettingRow`:** `control`'ün önüne `info` geldi. Denetimi sondaki lambda ile ya da adıyla veren çağrılar aynen
+  derlenir; parantez içinde, `onClick`'ten sonra sırasıyla veren bir çağrı varsa `control = { … }` diye yaz.
+- **Rayda ve kenar çubuğunda uzun adlar:** olağan yazı boyunda da "…" ile kesilen çok sözcüklü bir ad artık iki
+  satır olur. Bir kez bak; tek satır istiyorsan rayda ve alt çubukta `NavItem(shortLabel = …)` ile kısasını ver.
+- **`SegmentedChoice`:** seçenekler kesilmesin diye etiketleri kısaltan, seçimi ikiye bölen ya da telefonda menüye
+  çeviren kod artık gerekmez: sığmayan seçenekler alt satıra geçer. Denetimin yüksekliğini sabitleyen bir
+  `Modifier.height` varsa kaldır; dar pencerede birden çok satır olabilir. Genişliği az farkla kaçıran seçenekleri
+  tek satırda tutmak için `squeeze = true`.
+- **Oynatıcıdaki adlar (isteğe bağlı):** mini oynatıcıda, tam oynatıcıda ve çalma çubuğunda
+  `Text(…, maxLines = 1, overflow = TextOverflow.Ellipsis)` yerine
+  `ScrollingText(…, running = caliyor, restartKey = parca.id, turns = sira)` (README'nin "Kayan ad" bölümüne bak).
+  Kendi kayan yazısını yazmış ya da `basicMarquee` kullanan uygulama onu bununla değiştirebilir: "Animasyonları
+  kaldır"a uyar, duraklatınca durur, açık oynatıcının altındaki şeritte kaymaz.
+- **Ayarlardaki açıklamalar (isteğe bağlı):** `subtitle`'a yazılmış uzun açıklama `info`'ya taşınır: satırda başlık,
+  durum ve denetim kalır, açıklama ⓘ ile satırın altında açılır. `subtitle` satırın durumunu söylemeyi sürdürür.
+- **Noktalarla birleştirilmiş bilgi satırları (isteğe bağlı):** `listOf(a, b, c).joinToString(" · ")` ile yazılan ikinci
+  satır `PartsText(listOf(a, b, c))` olunca dar pencerede noktada değil, parçaların arasından kırılır.
+- **Ekran görüntüsü testleri:** uygulamanın büyük yazıda ya da dar pencerede çekilmiş kendi referansları değişebilir.
+  `ScrollingText` testin saatiyle kendiliğinden kaymaz: görüntüde başında durur.

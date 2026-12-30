@@ -74,6 +74,9 @@ IBM Plex Sans ve IBM Plex Mono (kitle gelir). Satır yüksekliği yazı boyunun 
 
 Sayfa başlığı ile gövde arasında en az 1,25 kat fark vardır; alt düzeyler ağırlık ve renkle ayrılır.
 
+Alt çubuğun ve rayın etiketleri (`caption`) sistemin yazı boyuyla en çok 1,3 katına büyür ve en uzunları bütün
+kalacak kadar; bir çubuğun etiketleri hep aynı boydadır, 11'in altına inmez.
+
 `code` mono yazının gövde boyundadır, satır yüksekliği yazı boyunun 1,5 katıdır: kod ve betik satır satır okunur.
 Düzenleyici düzyazı ağırlıklı bir dil için (`proportional`) gövdenin yazı tipini aynı boy ve aralıkla kullanır.
 
@@ -126,10 +129,29 @@ yok. Pil tasarrufunda ve "Animasyonları kaldır" açıkken opak. İçinde WebVi
 
 Satırların sırayla gelmesi (`ListAppear`) yalnızca veri liste göründükten sonra gelince (iskeletten
 sonra, aramanın sonuçları) oynar. Sonsuz döngü yalnızca iskeletin nefes alışında vardır; bir iş sürerken
-dönen şey (belirsiz ilerleme çubuğu, yenileme diski) o iş bitince durur.
+dönen şey (belirsiz ilerleme çubuğu, yenileme diski) o iş bitince durur. Sığmayan ad (`ScrollingText`) üç tur kayar
+ve durur: her turdan önce 2 s, imleçle 300 ms bekler; saniyede 30 dp; ikinci kopya 48 dp arkadan gelir, kenarlar 16 dp
+yumuşar. "Animasyonları kaldır" açıkken kaymaz.
 
 Yan çevrilmiş telefon (yükseklik sınıfı Compact, 480 dp altı) rayı alır ama telefonun yazısını ve
 yaylarını korur.
+
+## Sığmayan şey
+
+Hiçbir şey sessizce kesilmez; ne yapılacağı ne olduğuna bağlıdır.
+
+| Ne | Sığmayınca |
+|---|---|
+| Çalanın adı, sanatçısı, panelin başlığı | izin verilen satırlara iner, yetmezse kayar (`ScrollingText`) |
+| Liste, tablo ve ızgara satırı | "…" ile biter: aynı anda kayan çok satır gürültü olur |
+| Alt çubuk etiketi | küçülür (en az 11), yine sığmazsa "…" |
+| Ray ve kenar çubuğu adı | sözcüklerin arasından ikinci satıra iner; tek sözcük bölünmez, "…" ile biter |
+| Rayın ve kenar çubuğunun girişleri | kayar; alt uçta bir giriş boyu (`navItemHeight`) çubuğun rengine solar |
+| Segment seçenekleri | alt satıra, satırlara eşit; seçenekler arası 2 dp, etiketin yanı 12 dp (`squeeze` ile 8) |
+| Bir satırın bilgileri ("Hafta içi · 07:30–09:00") | iki parçanın arasından kırılır, oradaki nokta gider (`PartsText`) |
+| Dosya yolu | baştaki klasörlerini bırakır, dosyanın adı bütün kalır (`PathText`) |
+| Ayarın denetimi | yanında etikete (ⓘ'si varsa onunla birlikte) 120 dp kalmıyorsa etiketin altına iner |
+| Ayarın açıklaması | satırda durmaz: ⓘ ile altında açılır (`SettingRow(info = …)`) |
 
 ## Menüler ve alt menüler
 
@@ -226,6 +248,9 @@ köşesi, sistemin değeri) sabit kalır.
 | Ayrıntı paneli | `WorkstationLayout` + `InspectorPane` (dar pencerede alt sayfa) |
 | Kısa bildirim | `ToastState` + `ToastHost` (platformun `Toast`'u değil) |
 | Uyarı şeridi | `StatusBanner` |
+| Oynatıcıda ya da panelde sığmayabilecek ad | `ScrollingText` |
+| Ayarın açıklaması | `SettingRow(info = …)`; başka bir satırda `InfoButton` + `InfoText` |
+| Noktalarla ayrılan bilgiler, dosya yolu | `PartsText`, `PathText` |
 | Boş, hata, yapım aşaması | `MessageScreen` |
 | Komutlar ve kısayollar | `ShortcutRegistry` + `CommandPalette` |
 | Alt sayfa | `GlassBottomSheet` |

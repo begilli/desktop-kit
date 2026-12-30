@@ -33,12 +33,15 @@ arayüzünden çıkarıldı. Klavye, fare, sağ tık ve dokunmatik aynı uygulam
   var ve testle denetleniyor.
 - **Komut paleti (Ctrl+K):** ekranlar, uygulamanın nesneleri ve kısayollar tek aramada; Türkçe harfleri katlayan
   bulanık eşleşme.
+- **Sığmayan şey kaybolmaz:** oynatıcıda sığmayan ad kayar, segment seçenekleri alt satıra geçer, ayarların
+  açıklaması ⓘ'nin arkasında satırın altında açılır, dosya yolu baştan kısalır.
 - **Sürükle bırak:** tablo satırları, kapaklar, liste satırları ve sekmeler kenar çubuğuna, listelere ya da
   uygulamanın öbür penceresine sürüklenir.
 - **DeX ve pencereler:** menü çubuğu pencerenin başlık çubuğuna yerleşir (Android 15+); uygulama birden çok
   pencerede açılır, tema ve vurgu pencereler arasında eşitlenir.
-- **Erişilebilirlik:** %200 yazı boyutunda taşan ya da sessizce kesilen yazı yok (sığmayan tek satırlık
-  etiketler üç noktayla biter), her denetimin TalkBack adı var, Tab okuma sırasıyla ilerler; testle denetlenir.
+- **Erişilebilirlik:** %200 yazı boyutunda taşan ya da sessizce kesilen yazı yok (gezinme adları sığacak boyda çizilir,
+  sığmayan tek satırlık etiketler üç noktayla biter), her denetimin TalkBack adı var, Tab okuma sırasıyla ilerler;
+  testle denetlenir.
 - **Klavye kısayolları:** tek tablodan menü çubuğu, ipuçları, ayarlardaki liste ve sistemin
   Meta+/ listesi üretilir.
 - **Hazır ekranlar:** sayfa başlığı, boş durum veya "yakında" ekranı, görünüm, giriş ve kısayol
@@ -65,7 +68,7 @@ Uygulama modülünün `build.gradle.kts` dosyası:
 
 ```kotlin
 dependencies {
-    implementation("com.github.hesaplarimdijital-coder:desktop-kit:2.10.0")
+    implementation("com.github.hesaplarimdijital-coder:desktop-kit:2.11.0")
     implementation("androidx.activity:activity-compose:1.13.0")
 }
 ```
@@ -190,7 +193,10 @@ Değerlere doğrudan erişim için `DeskTheme.colors.text`, `DeskTheme.type.body
 | Bileşen | Not |
 | --- | --- |
 | `DeskButton`, `DeskIconButton` | `primary`, `selected`, `enabled` |
-| `SegmentedChoice`, `SwatchChoice`, `SettingRow` | Ayar ekranları için |
+| `SegmentedChoice`, `SwatchChoice`, `SettingRow` | Ayar ekranları için. Sığmayan seçenekler alt satıra geçer; `SettingRow(info = …)` açıklamayı ⓘ ile satırın altında açar (aşağıya bak) |
+| `InfoButton`, `InfoText` | Aynı ⓘ ve açtığı metin, bir kartın başlığı ya da uygulamanın kendi satırı için |
+| `ScrollingText`, `rememberScrollingTextTurns` | Sığmayınca kayan ad: oynatıcı, çalma çubuğu, panel (aşağıya bak) |
+| `PartsText`, `PathText` | Noktalarla ayrılan bilgi satırı (parçaların arasından kırılır) ve dosya yolu (baştan kısalır) |
 | `DeskSlider` | 0..1 değer; sürükleme, tıklama, fare tekerleği, ok/Home/End, TalkBack |
 | `DenseTable` | Cam başlık, sıralama, seçili satır, `rowMenu` ile satır başına sağ tık menüsü. Çoklu seçim ve sütun seçici için aşağıya bak. |
 | `HorizontalSplitPane`, `TwoPane` | Sürüklenebilir ve klavyeyle taşınabilir ayırıcı |
@@ -339,6 +345,31 @@ DesktopShell(…, bottomBar = { tur ->
 - Öngörülü geri hareketi tam oynatıcıyı küçültür ve kapatır; küçülme sayfayla birlikte şeride iner.
 - Mini oynatıcıyı sola kaydırmak `onNext`, sağa `onPrevious`; şerit parmağı izler, eşikte titreşir, eşiğe
   varmazsa yaylanarak geri gelir.
+- `mini` ve `full` içindeki adlar `ScrollingText` ise sığmayınca kayar: açık oynatıcının altındaki şeritte ve sayfa
+  yoldayken durur, tam oynatıcıda sayfa yerine oturunca başlar.
+
+### Kayan ad: `ScrollingText`
+
+```kotlin
+val sira = rememberScrollingTextTurns()
+ScrollingText(
+    parca.ad, Modifier.playerSharedElement("ad"), DeskTheme.type.bodyStrong,
+    running = caliyor, restartKey = parca.id, turns = sira,
+)
+ScrollingText(
+    parca.sanatci, style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textSecondary,
+    running = caliyor, restartKey = parca.id, turns = sira,
+)
+```
+
+- Sığan metin durur. Sığmayan önce `lines` satıra iner (varsayılan 1), o da yetmezse tek satırda kayar: 2 saniye
+  bekler, saniyede 30 dp ile gider, üç tur atar, sonra başında durur; devam ettiği kenar yumuşaktır.
+- `running = false` iken (duraklatılmış) başında durur. `restartKey` değişince baştan başlar: aynı sanatçının sıradaki
+  parçasında sanatçının adı aynı kalır ama yeniden okunur. Aynı `turns`'ü alan satırlar sırayla kayar.
+- İmleç üstündeyken dururken de kayar; bütün satırın üstünde sayılsın istersen satırın imleç durumunu `hovered` ile
+  ver.
+- "Animasyonları kaldır" açıkken kaymaz: satırlarına iner ve "…" ile biter. TalkBack metnin tamamını okur.
+- Liste, tablo ve ızgara için değil: orada aynı anda çok satır kayardı; onlar "…" ile biter.
 
 ### "⋯" eylemleri ve telefonda 3 sekme
 
@@ -668,8 +699,20 @@ satırı çıkaran bir eylemin "Geri al"ını bildirimle ver.
   uzun basmayı herkes bulmaz.
 - `SettingRow("ayse@ornek.com", subtitle = "Gmail", onClick = { hesabiAc() })`: satırın tamamı bir düğme, sonunda
   ok; denetim (`control`) artık isteğe bağlı.
+- `SettingRow("Çapraz geçiş", subtitle = "Şu an: 4 sn", info = "Sonraki parça, çalanın sonunun üstüne girer.") { … }`:
+  açıklama satırda durmaz, ⓘ ile satırın altında açılır (başta kapalı; açık olduğu yeniden başlatınca korunur).
+  `subtitle` satırın durumunu söyler, `info` ne işe yaradığını. Kartın başlığı ya da kendi satırın için aynısı
+  `InfoButton(başlık, açık, değiştir)` ve altında `InfoText(metin)`.
+- `SegmentedChoice(…)`: yan yana sığmayan seçenekler sırayla, satırlara eşit dağılıp alt satıra geçer (dört seçenek
+  iki ve iki); genişliğin tamamından uzun bir etiket kendi seçeneğinin içinde iki satır olur. `squeeze = true` genişliği
+  az farkla kaçıranları, etiketlerinin yanındaki boşluğu 12'den 8 dp'ye indirerek tek satırda tutar.
+- `PartsText(listOf("Hafta içi", "07:30–09:00", "1 sa 30 dk"), Modifier.fillMaxWidth())`: bir satırın bilgileri,
+  aralarında " · ". Sığmayınca iki parçanın arasından kırılır, oradaki nokta gider. `PathText(yol, Modifier.fillMaxWidth())`:
+  dosya yolu iki satıra sığana kadar baştaki klasörlerini bırakır, dosyanın adı hep bütün kalır. İkisine de içeriğe
+  bağlı olmayan bir genişlik ver.
 - `DeskButton("Hesabı kaldır", ::kaldir, danger = true)`: geri alınamayan eylem; yazı, simge ve kenar tehlike
-  renginde, hiçbir zaman dolu değil.
+  renginde, hiçbir zaman dolu değil. `edge`: düz düğmenin kenarı, renkli bir kartın üstünde `borderStrong`
+  seçilmiyorsa.
 - `MessageScreen(…, actionPrimary = true)`: boş ekranın tek yolu olan düğme vurgu renginde dolu.
 - `GlassBottomSheet`'in tutamağı aynı zamanda kapatma düğmesidir (TalkBack, Anahtar Erişimi, Tab); kabuğun içinde
   aynı anda tek sayfa açık kalır.
@@ -966,9 +1009,9 @@ Column(Modifier.fillMaxSize()) {
 ## Sürüm yayınlamak
 
 1. `CHANGELOG.md` dosyasına ne değiştiğini yaz, `gradle.properties` içindeki `VERSION_NAME`'i güncelle.
-2. Önce PR'ı birleştir, sonra GitHub'da **Releases → Draft a new release** ile etiketi (`2.10.0`) `main` üzerinde
-   oluştur; ya da `git tag 2.10.0 && git push origin 2.10.0`. Etiket birleştirmeden önce açılırsa eski kodu gösterir.
-3. JitPack ilk istekte derler (`jitpack.yml`, Java 17). Uygulamada sürümü `2.10.0` yapman yeterli.
+2. Önce PR'ı birleştir, sonra GitHub'da **Releases → Draft a new release** ile etiketi (`2.11.0`) `main` üzerinde
+   oluştur; ya da `git tag 2.11.0 && git push origin 2.11.0`. Etiket birleştirmeden önce açılırsa eski kodu gösterir.
+3. JitPack ilk istekte derler (`jitpack.yml`, Java 17). Uygulamada sürümü `2.11.0` yapman yeterli.
 
 Sürüm numaraları [SemVer](https://semver.org/lang/tr/) kuralına uyar: uyumu bozan değişiklik
 ana sürümü, yeni özellik ikinci sayıyı, düzeltme üçüncüyü artırır.

@@ -252,3 +252,20 @@ private fun Modifier.fadingEdges(scroll: ScrollState, length: Dp, color: Color):
             )
         }
     }
+
+/**
+ * The same at the foot of a column that scrolls and has more below (a sidebar's or a rail's entries in large text):
+ * its last lines fade into [color], the surface behind them, so that entries cut between two of them say there is
+ * more. No higher than what is left below: near the end the last entry is not dimmed for the space under it.
+ */
+internal fun Modifier.fadingFoot(scroll: ScrollState, length: Dp, color: Color): Modifier = drawWithContent {
+    drawContent()
+    val fade = length.toPx().coerceAtMost(size.height / 3f).coerceAtMost((scroll.maxValue - scroll.value).toFloat())
+    if (fade > 0f) {
+        drawRect(
+            brush = Brush.verticalGradient(listOf(color.copy(alpha = 0f), color), startY = size.height - fade, endY = size.height),
+            topLeft = Offset(0f, size.height - fade),
+            size = Size(size.width, fade),
+        )
+    }
+}

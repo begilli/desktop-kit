@@ -131,4 +131,9 @@
     <!-- Submenus -->
     <string name="dk_submenu">Alt menü</string>
     <string name="dk_submenu_open">Alt menüyü aç</string>
+
+    <!-- Açıklamalar -->
+    <string name="dk_explain">%1$s: açıklama</string>
+    <string name="dk_explain_shown">Gösteriliyor</string>
+    <string name="dk_explain_hidden">Gizli</string>
 </resources>

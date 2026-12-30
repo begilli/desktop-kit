@@ -62,6 +62,9 @@ import desktopkit.components.MenuEntry
 import desktopkit.components.MoreButton
 import desktopkit.components.NumberField
 import desktopkit.components.OptionalNumberField
+import desktopkit.components.PartsText
+import desktopkit.components.PathText
+import desktopkit.components.ScrollingText
 import desktopkit.components.SegmentedChoice
 import desktopkit.components.SelectionBar
 import desktopkit.components.SettingRow
@@ -72,6 +75,7 @@ import desktopkit.components.SwitchRow
 import desktopkit.components.TabStrip
 import desktopkit.components.ToastDuration
 import desktopkit.components.dropZone
+import desktopkit.components.rememberScrollingTextTurns
 import desktopkit.screens.PageHeader
 import desktopkit.settings.AppearanceSection
 import desktopkit.settings.DeskPreferences
@@ -172,9 +176,15 @@ private fun Buttons() {
 @Composable
 private fun Choices() {
     var segment by remember { mutableIntStateOf(1) }
+    var output by remember { mutableIntStateOf(1) }
     var swatch by remember { mutableIntStateOf(1) }
     var kinds by remember { mutableStateOf(setOf("audio")) }
     SegmentedChoice(listOf(1 to "Grid", 2 to "List", 3 to "Columns"), selected = segment, onSelect = { segment = it })
+    // on a phone these do not fit side by side: they go two by two instead of cutting a name
+    SegmentedChoice(
+        listOf(1 to "Automatic", 2 to "AAudio", 3 to "Bit-perfect", 4 to "USB DAC", 5 to "Bluetooth LDAC", 6 to "Network"),
+        selected = output, onSelect = { output = it },
+    )
     SwatchChoice(
         listOf(Triple(1, Accent.Blue.base, "Blue"), Triple(2, Accent.Amber.base, "Amber"), Triple(3, Accent.Green.base, "Green"),
             Triple(4, Accent.Coral.base, "Coral")),
@@ -227,6 +237,7 @@ private fun TextInputs() {
 @Composable
 private fun Toggles() {
     var on by remember { mutableStateOf(true) }
+    var crossfade by remember { mutableStateOf(true) }
     val formats = remember { mutableStateListOf(true, false, true) }
     val all = when {
         formats.all { it } -> ToggleableState.On
@@ -256,6 +267,15 @@ private fun Toggles() {
             CheckboxRow(label, formats[i], { formats[i] = it }, Modifier.padding(start = 24.dp))
         }
         CheckboxRow("Disabled", checked = false, onCheckedChange = {}, enabled = false)
+        HorizontalRule()
+        // a row says its title, its state and its control; what needs explaining opens under it from the ⓘ
+        SettingRow(
+            "Crossfade",
+            subtitle = if (crossfade) "On: 4 s" else "Off",
+            info = "The next track comes in over the end of the one that is playing. Tracks that follow each other on an album are not crossfaded.",
+        ) {
+            DeskSwitch(checked = crossfade, onCheckedChange = { crossfade = it })
+        }
     }
 }
 
@@ -313,6 +333,19 @@ private fun Structure(toasts: ToastState) {
         DeskCard(Modifier.width(240.dp), onClick = { scope.launch { toasts.show("Card clicked") } }) {
             Text("Clickable card", style = DeskTheme.type.bodyStrong, color = DeskTheme.colors.text)
             Text("Hover, focus and press it", style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textTertiary)
+        }
+        DeskCard(Modifier.width(240.dp), title = "Now playing") {
+            // names too long for the card scroll instead of ending in "…": three times round, one line after the
+            // other; a pointer over one starts it again
+            val turns = rememberScrollingTextTurns()
+            ScrollingText("Paper Boats (Live at the Harbour Hall, 2019)", style = DeskTheme.type.bodyStrong, turns = turns)
+            ScrollingText("The Quiet Rooms with the Northern Lights Ensemble", style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textTertiary, turns = turns)
+        }
+        DeskCard(Modifier.width(240.dp), title = "Recording") {
+            // a row's facts break between two of them, without the dot; a path keeps its end, where the file's name is
+            Text("Morning show", style = DeskTheme.type.bodyStrong, color = DeskTheme.colors.text)
+            PartsText(listOf("Weekdays", "07:30–09:00", "1 h 30 min", "129 MB"), Modifier.fillMaxWidth())
+            PathText("/storage/2A1F-0C33/Music/Recordings/Radio/Morning show/2026-12-30 07.30 Morning show.opus", Modifier.fillMaxWidth())
         }
     }
     KeyValueRow("Location", "/storage/2A1F-0C33/Music/Mavi Hat/Winter Garden/01 Night Drive.flac", mono = true, selectable = true)

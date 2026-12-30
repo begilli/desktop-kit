@@ -35,6 +35,9 @@ Standardı" belgesinde, sürümler arası geçiş [MIGRATION.md](MIGRATION.md)'d
   durumu verilir.
 - Kısayollar tek bir `ShortcutRegistry`'de; menü çubuğu, Meta+/ listesi ve komut paleti oradan
   beslenir.
+- Sığmayan şey sessizce kesilmez: oynatıcıda ve panelde ad `ScrollingText` ile, noktalarla ayrılan bilgiler
+  `PartsText`, dosya yolu `PathText` ile gösterilir; "…" liste ve tablo satırlarında kalır. Ayarın açıklaması alt
+  başlığa değil `SettingRow(info = …)`'ya yazılır.
 - Kod ya da betik düzenleyen ekran `CodeEditor` kullanır (dil uygulamanın `LineTokenizer`'ı, renkler
   `DeskTheme.syntax`'tan, arama `CodeSearchBar`); metin alanından düzenleyici yazılmaz.
 

@@ -131,4 +131,9 @@
     <!-- Submenus -->
     <string name="dk_submenu">Submenu</string>
     <string name="dk_submenu_open">Open submenu</string>
+
+    <!-- Explanations -->
+    <string name="dk_explain">%1$s: explanation</string>
+    <string name="dk_explain_shown">Shown</string>
+    <string name="dk_explain_hidden">Hidden</string>
 </resources>

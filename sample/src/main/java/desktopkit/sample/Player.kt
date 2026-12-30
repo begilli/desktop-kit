@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,7 +31,9 @@ import desktopkit.components.DeskIcons
 import desktopkit.components.DeskSlider
 import desktopkit.components.MenuEntry
 import desktopkit.components.MoreButton
+import desktopkit.components.ScrollingText
 import desktopkit.components.playerSharedElement
+import desktopkit.components.rememberScrollingTextTurns
 import desktopkit.theme.DeskTheme
 import kotlin.math.roundToInt
 
@@ -67,8 +68,10 @@ fun MiniPlayer(index: Int) {
     Row(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.playerSharedElement("cover", RoundedCornerShape(8.dp)).size(44.dp).background(track.artwork, RoundedCornerShape(8.dp)))
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(track.title, Modifier.playerSharedElement("title"), style = DeskTheme.type.bodyStrong, color = DeskTheme.colors.text, maxLines = 1)
-            Text(track.artist, style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textSecondary, maxLines = 1)
+            // a name too long for the strip scrolls while the sample "plays": the title first, then the artist
+            val turns = rememberScrollingTextTurns()
+            ScrollingText(track.title, Modifier.playerSharedElement("title"), DeskTheme.type.bodyStrong, running = playing, restartKey = index, turns = turns)
+            ScrollingText(track.artist, style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textSecondary, running = playing, restartKey = index, turns = turns)
         }
         PlayPauseButton()
     }
@@ -99,8 +102,10 @@ fun FullPlayer(index: Int, onCollapse: () -> Unit, onPrevious: () -> Unit, onNex
         Spacer(Modifier.height(24.dp))
         Box(Modifier.playerSharedElement("cover", RoundedCornerShape(16.dp)).fillMaxWidth().aspectRatio(1f).background(track.artwork, RoundedCornerShape(16.dp)))
         Spacer(Modifier.height(24.dp))
-        Text(track.title, Modifier.playerSharedElement("title"), style = DeskTheme.type.headline, color = DeskTheme.colors.text)
-        Text(track.artist, style = DeskTheme.type.body, color = DeskTheme.colors.textSecondary)
+        // two lines for the title; one that needs more scrolls on one
+        val turns = rememberScrollingTextTurns()
+        ScrollingText(track.title, Modifier.playerSharedElement("title"), DeskTheme.type.headline, lines = 2, running = playing, restartKey = index, turns = turns)
+        ScrollingText(track.artist, style = DeskTheme.type.body, color = DeskTheme.colors.textSecondary, running = playing, restartKey = index, turns = turns)
         Spacer(Modifier.height(16.dp))
         DeskSlider(position, { position = it }, Modifier.fillMaxWidth(), label = stringResource(R.string.player_position), valueText = { positionText(track, it) })
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -120,8 +125,9 @@ fun TransportBar(index: Int, onPrevious: () -> Unit, onNext: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(40.dp).background(track.artwork, RoundedCornerShape(6.dp)))
         Column(Modifier.width(200.dp).padding(horizontal = 12.dp)) {
-            Text(track.title, style = DeskTheme.type.bodyStrong, color = DeskTheme.colors.text, maxLines = 1)
-            Text(track.artist, style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textSecondary, maxLines = 1)
+            val turns = rememberScrollingTextTurns()
+            ScrollingText(track.title, style = DeskTheme.type.bodyStrong, running = playing, restartKey = index, turns = turns)
+            ScrollingText(track.artist, style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textSecondary, running = playing, restartKey = index, turns = turns)
         }
         DeskIconButton(DeskIcons.Previous, stringResource(R.string.action_previous), onPrevious)
         PlayPauseButton()
