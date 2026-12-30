@@ -66,7 +66,8 @@ Bunlar yalnızca bir şeyin sığmadığı yerde görünür; sığan etiket ve s
 
   Değişen iki referans: `a11y-phone-text-200` (alt çubuğun etiketleri bütün) ve `a11y-dex-text-200`
   ("Son kullanılanlar" iki satırda). Yeni: `expanded-rail-text-200-dark`, `large-short-touch-text-150-dark`.
-- **`SegmentedChoice` alt satıra geçer** (görünür): yan yana sığmayan seçenekler sıkışıp "…" ile kesiliyordu. Artık
+- **`SegmentedChoice` alt satıra geçer** (görünür): yan yana sığmayan seçenekler sıkışıp "…" ile kesiliyordu; yer
+  kalmayınca sondaki büsbütün kayboluyordu (340 dp'lik telefonda dört seçenekli bir seçimin dördüncüsü). Artık
   gerektiği kadar satıra dizilir: sırayla, satırlara olabildiğince eşit (dört seçenek üç ve bir değil, iki ve iki),
   her satır genişliği doldurur; genişliğin tamamından uzun bir etiket kendi seçeneğinin içinde ikinci satıra iner.
   Denetim bu durumda satırının genişliğini alır ve yükselir; `SettingRow` içinde eskisi gibi etiketin altına iner.
