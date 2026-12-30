@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.shell.NavLabelsTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:26.755Z" hostname="runnervmee2he" time="0.509">
+  <properties/>
+  <testcase name="theRailInAShortWindowShowsThatItScrolls" classname="desktopkit.shell.NavLabelsTest" time="0.036"/>
+  <testcase name="theBottomBarsLabelsAreAsTheyWereAtTheNormalSize" classname="desktopkit.shell.NavLabelsTest" time="0.028"/>
+  <testcase name="theSidebarInLargeTextShowsThatItScrolls" classname="desktopkit.shell.NavLabelsTest" time="0.061"/>
+  <testcase name="aColumnsFootFadesOnlyWhileThereIsMoreBelow" classname="desktopkit.shell.NavLabelsTest" time="0.027"/>
+  <testcase name="inANarrowWindowNoLabelIsSmallerThanTheSmallestText" classname="desktopkit.shell.NavLabelsTest" time="0.027"/>
+  <testcase name="aLabelThatCannotFitDoesNotShrinkTheOthers" classname="desktopkit.shell.NavLabelsTest" time="0.016"/>
+  <testcase name="aLabelGrowsToItsCapAndNoWiderThanItsRoom" classname="desktopkit.shell.NavLabelsTest" time="0.013"/>
+  <testcase name="theRailsLabelsAreWholeAtTwiceTheSize" classname="desktopkit.shell.NavLabelsTest" time="0.028"/>
+  <testcase name="theRailsLabelsAreAsTheyWereAtTheNormalSize" classname="desktopkit.shell.NavLabelsTest" time="0.027"/>
+  <testcase name="whereTheLabelsFitTheStyleIsUntouched" classname="desktopkit.shell.NavLabelsTest" time="0.019"/>
+  <testcase name="atTheNormalSizeEachSidebarNameIsOnOneLineAndWhole" classname="desktopkit.shell.NavLabelsTest" time="0.025"/>
+  <testcase name="aLabelIsNeverSmallerThanTheKitsSmallestText" classname="desktopkit.shell.NavLabelsTest" time="0.016"/>
+  <testcase name="theBottomBarsLabelsAreWholeAtTwiceTheSize" classname="desktopkit.shell.NavLabelsTest" time="0.031"/>
+  <testcase name="aRailLabelIsNeverBrokenInsideAWord" classname="desktopkit.shell.NavLabelsTest" time="0.065"/>
+  <testcase name="aLongSidebarNameTakesASecondLineInLargeText" classname="desktopkit.shell.NavLabelsTest" time="0.028"/>
+  <testcase name="aLongRailLabelIsWholeAtTheNormalSize" classname="desktopkit.shell.NavLabelsTest" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

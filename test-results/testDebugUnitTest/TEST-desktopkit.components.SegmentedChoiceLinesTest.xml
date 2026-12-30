@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.SegmentedChoiceLinesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:13:52.482Z" hostname="runnervmee2he" time="0.393">
+  <properties/>
+  <testcase name="anOptionOfTheSecondLineIsChosenAsAnyOther" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.045"/>
+  <testcase name="theOptionsKeepWithinAHeightTheyAreGiven" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.04"/>
+  <testcase name="optionsThatDoNotFitGoOnTwoLinesThatFillTheWidth" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.04"/>
+  <testcase name="optionsThatFitStandSideBySideAtTheirOwnWidths" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.028"/>
+  <testcase name="aLabelWiderThanTheWholeWidthWrapsWithinItsOption" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.033"/>
+  <testcase name="byPointerTooTheOptionsGoOnMoreLines" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.031"/>
+  <testcase name="inARowThatScrollsSidewaysTheOptionsStayOnOneLine" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.033"/>
+  <testcase name="squeezedOptionsThatMissTheWidthByALittleStayOnOneLine" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.034"/>
+  <testcase name="squeezedOptionsThatFitStandAsThePlainOnes" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.04"/>
+  <testcase name="withNoOptionsItIsAnEmptyFrame" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.027"/>
+  <testcase name="squeezedOptionsThatDoNotFitEvenSoGoOnMoreLines" classname="desktopkit.components.SegmentedChoiceLinesTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

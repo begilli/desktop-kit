@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.SheetSubmenuTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:13:54.159Z" hostname="runnervmee2he" time="1.736">
+  <properties/>
+  <testcase name="backOnTheFirstPageClosesTheSheetWhenThePagesSubmenuWentAway" classname="desktopkit.components.SheetSubmenuTest" time="0.08"/>
+  <testcase name="outsideAShellBackInTheSheetsOwnWindowGoesUpOnePage" classname="desktopkit.components.SheetSubmenuTest" time="0.079"/>
+  <testcase name="onAWiderWindowTheSameEntriesAreAMenuWithASubmenu" classname="desktopkit.components.SheetSubmenuTest" time="0.149"/>
+  <testcase name="aPageStaysItsSubmenusWhenAnEntryComesInAboveIt" classname="desktopkit.components.SheetSubmenuTest" time="0.087"/>
+  <testcase name="anEmptySubmenuIsShownDisabled" classname="desktopkit.components.SheetSubmenuTest" time="0.058"/>
+  <testcase name="thePredictiveBackGestureGoesUpOnePageAndOneGivenUpStaysOnIt" classname="desktopkit.components.SheetSubmenuTest" time="0.098"/>
+  <testcase name="theShellsMoreSheetTurnsPagesToo" classname="desktopkit.components.SheetSubmenuTest" time="0.097"/>
+  <testcase name="aSheetOpenedAgainShowsItsFirstPageFromItsFirstFrame" classname="desktopkit.components.SheetSubmenuTest" time="0.092"/>
+  <testcase name="aPageGoneBackToIsWhereItWasScrolled" classname="desktopkit.components.SheetSubmenuTest" time="0.115"/>
+  <testcase name="backGoesUpOnePageBeforeItClosesTheSheet" classname="desktopkit.components.SheetSubmenuTest" time="0.125"/>
+  <testcase name="aSubmenuOpensAsAPageOfTheSameSheet" classname="desktopkit.components.SheetSubmenuTest" time="0.097"/>
+  <testcase name="theSheetIsAsHighAsItsPage" classname="desktopkit.components.SheetSubmenuTest" time="0.164"/>
+  <testcase name="outsideAShellASheetOpenedAgainShowsItsFirstPageFromItsFirstFrame" classname="desktopkit.components.SheetSubmenuTest" time="0.087"/>
+  <testcase name="withAKeyboardTheFocusGoesWithThePages" classname="desktopkit.components.SheetSubmenuTest" time="0.1"/>
+  <testcase name="aSheetOpenedAgainStartsOnItsFirstPage" classname="desktopkit.components.SheetSubmenuTest" time="0.078"/>
+  <testcase name="anActionOnAPageClosesTheSheetAndASwitchStaysOnItsPage" classname="desktopkit.components.SheetSubmenuTest" time="0.066"/>
+  <testcase name="aPagesTitleStartsWhereItsLinesLabelsDoInEitherDensity" classname="desktopkit.components.SheetSubmenuTest" time="0.073"/>
+  <testcase name="theBackButtonAndEscGoUpOnePage" classname="desktopkit.components.SheetSubmenuTest" time="0.084"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.screenshots.EditorScreenshotTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:15.862Z" hostname="runnervmee2he" time="0.812">
+  <properties/>
+  <testcase name="phoneLight" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.099"/>
+  <testcase name="phoneDark" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.083"/>
+  <testcase name="completionDarkPointer" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.07"/>
+  <testcase name="completionPhoneLight" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.094"/>
+  <testcase name="oledPointer" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.061"/>
+  <testcase name="searchDarkPointer" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.071"/>
+  <testcase name="searchPhoneLight" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.087"/>
+  <testcase name="lightPointer" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.062"/>
+  <testcase name="darkTouchSelection" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.058"/>
+  <testcase name="lightPointerUnwrapped" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.066"/>
+  <testcase name="darkPointer" classname="desktopkit.screenshots.EditorScreenshotTest" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

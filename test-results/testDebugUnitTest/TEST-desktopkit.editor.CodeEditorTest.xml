@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.CodeEditorTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:06.332Z" hostname="runnervmee2he" time="1.813">
+  <properties/>
+  <testcase name="controlKeysUndoRedoAndSelectAll" classname="desktopkit.editor.CodeEditorTest" time="0.055"/>
+  <testcase name="pastedTextComesWithoutItsStyles" classname="desktopkit.editor.CodeEditorTest" time="0.037"/>
+  <testcase name="theTextScrollsThroughTheContentPadding" classname="desktopkit.editor.CodeEditorTest" time="0.04"/>
+  <testcase name="aFingerScrollsTheTextAndLeavesTheCursorWhereItWas" classname="desktopkit.editor.CodeEditorTest" time="0.05"/>
+  <testcase name="aDocumentShowsInOneEditorAtATimeAndTheOtherTakesNoInput" classname="desktopkit.editor.CodeEditorTest" time="0.042"/>
+  <testcase name="aComposedWordIsOneUndoStep" classname="desktopkit.editor.CodeEditorTest" time="0.036"/>
+  <testcase name="theLineCommandsWorkThroughTheEditor" classname="desktopkit.editor.CodeEditorTest" time="0.045"/>
+  <testcase name="theGutterGrowsWithTheDigitsAndGoesWithoutNumbers" classname="desktopkit.editor.CodeEditorTest" time="0.051"/>
+  <testcase name="theWheelScrollsAndWithControlItZooms" classname="desktopkit.editor.CodeEditorTest" time="0.083"/>
+  <testcase name="typingThroughAnInputMethodReachesTheDocument" classname="desktopkit.editor.CodeEditorTest" time="0.037"/>
+  <testcase name="tabMovesTheSelectedLinesAndShiftTabMovesThemBack" classname="desktopkit.editor.CodeEditorTest" time="0.047"/>
+  <testcase name="theFirstVisibleLineFollowsTheScrollAndScrollToLineSetsIt" classname="desktopkit.editor.CodeEditorTest" time="0.045"/>
+  <testcase name="aWrappedRowNeverReachesPastTheEdge" classname="desktopkit.editor.CodeEditorTest" time="0.05"/>
+  <testcase name="theDesktopKeysWorkByWordsLinesAndTheDocument" classname="desktopkit.editor.CodeEditorTest" time="0.069"/>
+  <testcase name="theAppsKeyHandlerSeesAKeyBeforeTheEditor" classname="desktopkit.editor.CodeEditorTest" time="0.038"/>
+  <testcase name="setTextShowsTheNewDocument" classname="desktopkit.editor.CodeEditorTest" time="0.034"/>
+  <testcase name="eachDocumentComesBackAsItWasLeft" classname="desktopkit.editor.CodeEditorTest" time="0.052"/>
+  <testcase name="aPinchScalesTheDrawingAndLaysTheTextOutOnceTheFingersLift" classname="desktopkit.editor.CodeEditorTest" time="0.078"/>
+  <testcase name="onlyTheMarkersInViewAreElements" classname="desktopkit.editor.CodeEditorTest" time="0.047"/>
+  <testcase name="aMouseSelectsAWordWithTwoClicksAndALineWithThree" classname="desktopkit.editor.CodeEditorTest" time="0.058"/>
+  <testcase name="talkBackNamesTheEditorAndAnEmptyOneByItsPlaceholder" classname="desktopkit.editor.CodeEditorTest" time="0.035"/>
+  <testcase name="quickZoomStepsAreOneNewSize" classname="desktopkit.editor.CodeEditorTest" time="0.036"/>
+  <testcase name="aMarkerIsAnElementWithItsMessage" classname="desktopkit.editor.CodeEditorTest" time="0.046"/>
+  <testcase name="aReadOnlyEditorRefusesEveryEditOfTheUsersButNotTheApps" classname="desktopkit.editor.CodeEditorTest" time="0.039"/>
+  <testcase name="aDocumentOpensAtTheLineTheAppScrolledItTo" classname="desktopkit.editor.CodeEditorTest" time="0.032"/>
+  <testcase name="aRightClickOpensTheKitsMenuWithTheAppsEntries" classname="desktopkit.editor.CodeEditorTest" time="0.051"/>
+  <testcase name="enterKeepsTheIndentationAndTabIndents" classname="desktopkit.editor.CodeEditorTest" time="0.043"/>
+  <testcase name="aControlClickOnALinkTellsTheApp" classname="desktopkit.editor.CodeEditorTest" time="0.041"/>
+  <testcase name="anEditFromTheAppWhileAWordIsComposedLosesNothing" classname="desktopkit.editor.CodeEditorTest" time="0.045"/>
+  <testcase name="aDocumentEditedWhileNotShownShowsTheEdit" classname="desktopkit.editor.CodeEditorTest" time="0.036"/>
+  <testcase name="theZoomIsKeptInThePreferences" classname="desktopkit.editor.CodeEditorTest" time="0.309"/>
+  <testcase name="anotherWidthKeepsTheLineAtTheTop" classname="desktopkit.editor.CodeEditorTest" time="0.064"/>
+  <testcase name="theSpansAreTheTokensInTheSamePassThatChangesTheText" classname="desktopkit.editor.CodeEditorTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

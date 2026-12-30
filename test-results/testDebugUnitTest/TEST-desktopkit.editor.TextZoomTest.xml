@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.TextZoomTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:09.179Z" hostname="runnervmee2he" time="0.367">
+  <properties/>
+  <testcase name="ctrlPlusMinusAndZeroOnTheKeyboard" classname="desktopkit.editor.TextZoomTest" time="0.163"/>
+  <testcase name="aZoomedStyleGrowsWithItsLines" classname="desktopkit.editor.TextZoomTest" time="0.029"/>
+  <testcase name="talkBackOffersLargerAndSmallerText" classname="desktopkit.editor.TextZoomTest" time="0.042"/>
+  <testcase name="twoFingersSpreadTheText" classname="desktopkit.editor.TextZoomTest" time="0.04"/>
+  <testcase name="ctrlAndTheWheelZoomTheTextInsteadOfScrollingIt" classname="desktopkit.editor.TextZoomTest" time="0.056"/>
+  <testcase name="theSizeIsKeptUnderItsKey" classname="desktopkit.editor.TextZoomTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

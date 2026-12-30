@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.CodeEditorKeyboardTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:02.267Z" hostname="runnervmee2he" time="1.237">
+  <properties/>
+  <testcase name="aTapInTheTextKeepsTheKeyboard" classname="desktopkit.editor.CodeEditorKeyboardTest" time="0.975"/>
+  <testcase name="scrollingTheTextKeepsTheKeyboard" classname="desktopkit.editor.CodeEditorKeyboardTest" time="0.134"/>
+  <testcase name="aTapElsewhereTakesTheKeyboardAway" classname="desktopkit.editor.CodeEditorKeyboardTest" time="0.12"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

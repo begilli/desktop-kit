@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.CodeEditorCompositionTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:01.204Z" hostname="runnervmee2he" time="0.876">
+  <properties/>
+  <testcase name="theSearchGoingToAMatchEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.063"/>
+  <testcase name="aHardwareKeyboardTypesTheCaseThatIsPressed" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.049"/>
+  <testcase name="theKeyboardsOwnMovesKeepItsWord" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.103"/>
+  <testcase name="theEndKeyEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.051"/>
+  <testcase name="aTapInTheGutterEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.178"/>
+  <testcase name="controlHomeEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.065"/>
+  <testcase name="aLineRevealedForAnIssueEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.051"/>
+  <testcase name="theAppSelectingEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.051"/>
+  <testcase name="anArrowKeyEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.049"/>
+  <testcase name="goingToALineEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.052"/>
+  <testcase name="aLetterFromAHardwareKeyboardEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.05"/>
+  <testcase name="aClickEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.051"/>
+  <testcase name="aTapEndsTheWordTheKeyboardHolds" classname="desktopkit.editor.CodeEditorCompositionTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

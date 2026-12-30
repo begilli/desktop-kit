@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.editor.CodeSearchBarTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:08.148Z" hostname="runnervmee2he" time="0.645">
+  <properties/>
+  <testcase name="anInvalidExpressionSaysSo" classname="desktopkit.editor.CodeSearchBarTest" time="0.054"/>
+  <testcase name="replacingWaitsForTheSearchOfTheQueryAsItIsNow" classname="desktopkit.editor.CodeSearchBarTest" time="0.045"/>
+  <testcase name="typingFindsFromTheCursorAndTheKeysStep" classname="desktopkit.editor.CodeSearchBarTest" time="0.052"/>
+  <testcase name="openingWithASelectionSeedsTheQueryAndMarksEveryMatch" classname="desktopkit.editor.CodeSearchBarTest" time="0.037"/>
+  <testcase name="theEditorsKeysOpenStepAndClose" classname="desktopkit.editor.CodeSearchBarTest" time="0.105"/>
+  <testcase name="escapeClosesAndTheEditorHasTheFocusAtTheMatch" classname="desktopkit.editor.CodeSearchBarTest" time="0.076"/>
+  <testcase name="replaceStepsOnAndReplaceAllIsOneUndoStep" classname="desktopkit.editor.CodeSearchBarTest" time="0.149"/>
+  <testcase name="theMarksMoveWithTheTextAtOnce" classname="desktopkit.editor.CodeSearchBarTest" time="0.126"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.SegmentLinesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:13:52.473Z" hostname="runnervmee2he" time="0.004">
+  <properties/>
+  <testcase name="anOptionWiderThanTheRowHasALineOfItsOwn" classname="desktopkit.components.SegmentLinesTest" time="0.003"/>
+  <testcase name="theOutputRowOfAPhoneWraps" classname="desktopkit.components.SegmentLinesTest" time="0.001"/>
+  <testcase name="aWidthWithNoEndHoldsThemAll" classname="desktopkit.components.SegmentLinesTest" time="0.0"/>
+  <testcase name="nothingToLayOut" classname="desktopkit.components.SegmentLinesTest" time="0.0"/>
+  <testcase name="optionsThatFitStayOnOneLine" classname="desktopkit.components.SegmentLinesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

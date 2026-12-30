@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.PullToRefreshTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:13:51.137Z" hostname="runnervmee2he" time="0.293">
+  <properties/>
+  <testcase name="theMouseAndTheKeyboardLeaveItAlone" classname="desktopkit.components.PullToRefreshTest" time="0.071"/>
+  <testcase name="aLongPullRefreshesAndTheDiscStaysWhileItDoes" classname="desktopkit.components.PullToRefreshTest" time="0.055"/>
+  <testcase name="inAShellTheDiscComesOutUnderTheBarOrAtTheListsOwnTop" classname="desktopkit.components.PullToRefreshTest" time="0.079"/>
+  <testcase name="withReducedMotionTheDiscJumpsToItsPlace" classname="desktopkit.components.PullToRefreshTest" time="0.038"/>
+  <testcase name="aShortPullDoesNot" classname="desktopkit.components.PullToRefreshTest" time="0.047"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

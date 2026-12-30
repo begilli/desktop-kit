@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.shell.DetailSharedElementTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:14:24.885Z" hostname="runnervmee2he" time="0.241">
+  <properties/>
+  <testcase name="coverFliesFromTheRowToTheDetail" classname="desktopkit.shell.DetailSharedElementTest" time="0.038"/>
+  <testcase name="closingWhileOpeningTurnsAroundWhereItIs" classname="desktopkit.shell.DetailSharedElementTest" time="0.066"/>
+  <testcase name="theCardGrowsIntoTheHeaderAndBack" classname="desktopkit.shell.DetailSharedElementTest" time="0.042"/>
+  <testcase name="theCardIsDrawnAgainOnceTheDetailIsGone" classname="desktopkit.shell.DetailSharedElementTest" time="0.036"/>
+  <testcase name="coverKeepsItsRoundedCornersFlyingBack" classname="desktopkit.shell.DetailSharedElementTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

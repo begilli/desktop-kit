@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="desktopkit.components.PartsTextTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T12:13:48.512Z" hostname="runnervmee2he" time="0.236">
+  <properties/>
+  <testcase name="aButtonsEdgeTakesTheColourItIsGiven" classname="desktopkit.components.PartsTextTest" time="0.049"/>
+  <testcase name="moreLinesThanAllowedEndInDots" classname="desktopkit.components.PartsTextTest" time="0.044"/>
+  <testcase name="partsThatFitAreOneLine" classname="desktopkit.components.PartsTextTest" time="0.037"/>
+  <testcase name="inANarrowColumnTheLineBreaksBetweenTwoPartsAndTheDotGoes" classname="desktopkit.components.PartsTextTest" time="0.038"/>
+  <testcase name="aPathKeepsItsEndOnTwoLines" classname="desktopkit.components.PartsTextTest" time="0.066"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
