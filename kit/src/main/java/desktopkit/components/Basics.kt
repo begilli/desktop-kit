@@ -102,7 +102,8 @@ private fun IconButtonBody(
  * [trailingIcon] after it (a menu button's chevron). [danger] marks an action that cannot be undone
  * ("Remove account", "Empty the bin"): its text, icon and edge take the danger colour and hover
  * and press tint it with that colour; it is never filled, so it never looks like the screen's
- * main action ([primary] is ignored with it).
+ * main action ([primary] is ignored with it). [edge]: a plain button's edge where
+ * [desktopkit.theme.DeskColors.borderStrong] cannot be told from what is under it (a tinted card, a banner).
  */
 @Composable
 fun DeskButton(
@@ -115,6 +116,7 @@ fun DeskButton(
     trailingIcon: ImageVector? = null,
     role: Role = Role.Button,
     danger: Boolean = false,
+    edge: Color? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val state = interaction.collectState()
@@ -152,7 +154,7 @@ fun DeskButton(
                 when {
                     !enabled -> Modifier.border(1.dp, colors.border, shape)
                     primary -> Modifier
-                    else -> Modifier.border(1.dp, if (danger) colors.danger.copy(alpha = 0.6f) else colors.borderStrong, shape)
+                    else -> Modifier.border(1.dp, if (danger) colors.danger.copy(alpha = 0.6f) else edge ?: colors.borderStrong, shape)
                 },
             )
             .deskClickable(interaction, onClick, enabled = enabled, role = role)
