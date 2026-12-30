@@ -121,7 +121,7 @@ fun <T> SegmentedChoice(
         val squeezed = squeeze && bounded && segmentLines(own, constraints.maxWidth, gapPx).size > 1 &&
             segmentLines(tight, constraints.maxWidth, gapPx).size == 1
         val natural = if (squeezed) tight else own
-        val lines = if (bounded) segmentLines(natural, constraints.maxWidth, gapPx) else listOf(natural.indices)
+        val lines = segmentLines(natural, constraints.maxWidth, gapPx)
         // one line keeps the options' own widths; more lines, and a squeezed one, each fill the width
         val stretch = bounded && (lines.size > 1 || squeezed)
         val widths = IntArray(measurables.size)
@@ -136,7 +136,12 @@ fun <T> SegmentedChoice(
                 line.forEachIndexed { n, i -> widths[i] = minOf(natural[i], room) + extra / count + if (n < extra % count) 1 else 0 }
             }
         }
-        val heights = lines.map { line -> line.maxOf { measurables[it].maxIntrinsicHeight(widths[it]) } }
+        // each line as high as its options, within the height there is (the app's own Modifier.height)
+        var left = constraints.maxHeight
+        val heights = lines.map { line ->
+            line.maxOf { measurables[it].maxIntrinsicHeight(widths[it]) }.coerceAtMost(left)
+                .also { if (constraints.hasBoundedHeight) left = (left - it - gapPx).coerceAtLeast(0) }
+        }
         val placeables = measurables.mapIndexed { i, measurable ->
             measurable.measure(Constraints.fixed(widths[i], heights[lines.indexOfFirst { i in it }]))
         }
@@ -159,11 +164,12 @@ fun <T> SegmentedChoice(
 
 /**
  * The options of a [SegmentedChoice] by line: in order, all on one line when they fit in [maxWidth] with [gap]
- * between them. Otherwise on as few lines as they need, as even as they fit (four options two by two rather than
- * three and one); an option wider than [maxWidth] on a line of its own.
+ * between them, or when it has no end ([Constraints.Infinity]). Otherwise on as few lines as they need, as even as
+ * they fit (four options two by two rather than three and one); an option wider than [maxWidth] on a line of its own.
  */
 internal fun segmentLines(widths: List<Int>, maxWidth: Int, gap: Int): List<IntRange> {
     if (widths.isEmpty()) return emptyList()
+    if (maxWidth == Constraints.Infinity) return listOf(widths.indices)
     val greedy = mutableListOf<IntRange>()
     var start = 0
     var used = widths[0]
@@ -339,9 +345,10 @@ private fun SettingLine(
                     .coerceIn(constraints.minHeight, constraints.maxHeight)
                 layout(rowWidth, height) {
                     labelPlaceable.placeRelative(0, (height - labelPlaceable.height) / 2)
-                    controlPlaceable.placeRelative(rowWidth - controlPlaceable.width, (height - controlPlaceable.height) / 2)
-                    // after the label it explains; on a line without a control at the line's end
+                    // after the label it explains; on a line without a control at the line's end. Placed before the
+                    // control: Tab goes by the order of placing, and the ⓘ is read first
                     infoPlaceable.placeRelative(if (controlPlaceable.width > 0) labelPlaceable.width else rowWidth - infoWidth + out, (height - infoHeight) / 2)
+                    controlPlaceable.placeRelative(rowWidth - controlPlaceable.width, (height - controlPlaceable.height) / 2)
                 }
             } else {
                 val labelPlaceable = label.measure(loose.copy(maxWidth = (width - infoWidth + out).coerceAtLeast(0)))

@@ -1,29 +1,44 @@
 package desktopkit.components
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,6 +52,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.input.InputMode as ComposeInputMode
 
 /**
  * A setting's explanation behind its ⓘ ([SettingRow]'s `info`, [InfoButton], [InfoText]): closed at first, opened and
@@ -151,6 +167,24 @@ class SettingRowInfoTest {
         assertTrue("the ⓘ ($info) is not at the end of the row ($row)", info.right > row.right && info.right - row.right < 16.dp)
     }
 
+    /** The part of the ⓘ's target that reaches past the row's end takes a finger as the rest of it does. */
+    @Test
+    fun theButtonsWholeTargetWorksAlsoWhereItReachesPastTheRow() {
+        show {
+            Box(Modifier.padding(horizontal = 20.dp)) {
+                SettingRow("Çapraz geçiş", Modifier.width(288.dp).testTag("row"), subtitle = "Şu an: 4 sn", info = explanation)
+            }
+        }
+        val row = compose.onNodeWithTag("row").getUnclippedBoundsInRoot()
+        val info = button("Çapraz geçiş").getUnclippedBoundsInRoot()
+        assertTrue("the ⓘ ($info) reaches past the row ($row)", info.right - row.right >= 8.dp)
+        // 3 dp inside the target's own end: past the row's
+        button("Çapraz geçiş").performTouchInput { click(Offset(width - 3.dp.toPx(), height / 2f)) }
+        compose.onNodeWithText(explanation).assertExists()
+        button("Çapraz geçiş").performTouchInput { click(Offset(3.dp.toPx(), height / 2f)) }
+        compose.onNodeWithText(explanation).assertDoesNotExist()
+    }
+
     @Test
     fun onALineThatOpensSomethingTheButtonFollowsTheTitleAndBothWork() {
         var opened = 0
@@ -205,6 +239,39 @@ class SettingRowInfoTest {
         }
         val title = compose.onNodeWithText("ReplayGain").getUnclippedBoundsInRoot()
         assertTrue(compose.onNodeWithTag("control").getUnclippedBoundsInRoot().top >= title.bottom)
+    }
+
+    /** By keyboard the ⓘ comes where it is read, before the control: beside the label, and with the control under it. */
+    @OptIn(ExperimentalComposeUiApi::class, ExperimentalTestApi::class)
+    @Test
+    fun tabReachesTheButtonBeforeTheControlAndEnterOpensIt() {
+        lateinit var inputModeManager: InputModeManager
+        show(InputMode.Pointer) {
+            inputModeManager = LocalInputModeManager.current
+            DeskButton("Önce", {}, Modifier.testTag("before"))
+            SettingRow("Tek kanal", Modifier.width(328.dp), info = explanation) { DeskButton("Seç", {}, Modifier.testTag("beside")) }
+            SettingRow("Çıkış", Modifier.width(200.dp), info = explanation) { DeskButton("Bir çıkış aygıtı seç…", {}, Modifier.width(180.dp).testTag("under")) }
+        }
+        compose.runOnIdle { inputModeManager.requestInputMode(ComposeInputMode.Keyboard) }
+        val under = compose.onNodeWithTag("under").getUnclippedBoundsInRoot()
+        assertTrue("the wide control is under its label", under.top >= compose.onNodeWithText("Çıkış").getUnclippedBoundsInRoot().bottom)
+        compose.onNodeWithTag("before").requestFocus()
+        fun tab() {
+            compose.onNode(isFocused()).performKeyInput { pressKey(Key.Tab) }
+            compose.waitForIdle()
+        }
+        tab()
+        button("Tek kanal").assertIsFocused()
+        compose.onNode(isFocused()).performKeyInput { pressKey(Key.Enter) }
+        compose.waitForIdle()
+        compose.onNodeWithText(explanation).assertExists()
+        button("Tek kanal").assertIsFocused().assert(state("Gösteriliyor"))
+        tab()
+        compose.onNodeWithTag("beside").assertIsFocused()
+        tab()
+        button("Çıkış").assertIsFocused()
+        tab()
+        compose.onNodeWithTag("under").assertIsFocused()
     }
 
     @Test

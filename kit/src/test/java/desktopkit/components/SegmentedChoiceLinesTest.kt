@@ -1,8 +1,13 @@
 package desktopkit.components
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -18,9 +23,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
 import androidx.compose.ui.unit.width
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import desktopkit.theme.DesktopKitTheme
@@ -62,6 +69,12 @@ class SegmentLinesTest {
     @Test
     fun nothingToLayOut() {
         assertEquals(emptyList<IntRange>(), segmentLines(emptyList(), maxWidth = 300, gap = 2))
+        assertEquals(emptyList<IntRange>(), segmentLines(emptyList(), maxWidth = Constraints.Infinity, gap = 2))
+    }
+
+    @Test
+    fun aWidthWithNoEndHoldsThemAll() {
+        assertEquals(listOf(0..3), segmentLines(listOf(120, 100, 130, 110), maxWidth = Constraints.Infinity, gap = 2))
     }
 }
 
@@ -210,6 +223,43 @@ class SegmentedChoiceLinesTest {
         assertTrue("more than one line: $options", options.map { it.top }.toSet().size > 1)
         // on more lines the options have all of their room again
         assertTrue(option("AAudio").width - bounds("AAudio").width >= 24.dp - 0.5.dp)
+    }
+
+    /** No options yet (a list still loading), also where the width has no end: an empty frame, as the row it was. */
+    @Test
+    fun withNoOptionsItIsAnEmptyFrame() {
+        show {
+            SegmentedChoice(emptyList<Pair<Int, String>>(), 1, {}, Modifier.testTag("bounded"))
+            Row(Modifier.horizontalScroll(rememberScrollState())) { SegmentedChoice(emptyList<Pair<Int, String>>(), 1, {}, Modifier.testTag("endless")) }
+            Row(Modifier.height(IntrinsicSize.Min)) { SegmentedChoice(emptyList<Pair<Int, String>>(), 1, {}, Modifier.testTag("intrinsic")) }
+        }
+        listOf("bounded", "endless", "intrinsic").forEach { tag ->
+            val frame = compose.onNodeWithTag(tag).getUnclippedBoundsInRoot()
+            assertClose(tag, 4.dp, frame.width)
+            assertClose(tag, 4.dp, frame.height)
+        }
+    }
+
+    /** Where the width has no end (a row that scrolls sideways) the options stand side by side, however many. */
+    @Test
+    fun inARowThatScrollsSidewaysTheOptionsStayOnOneLine() {
+        show { Row(Modifier.width(200.dp).horizontalScroll(rememberScrollState())) { SegmentedChoice(output, 1, {}, squeeze = squeeze) } }
+        assertEquals(1, output.map { option(it.second).top }.toSet().size)
+        output.forEach { assertWhole(it.second) }
+        assertClose("AAudio", bounds("AAudio").width + 24.dp, option("AAudio").width)
+    }
+
+    /** A height the app gives holds the options within the frame, on one line and on two, as it held the row's. */
+    @Test
+    fun theOptionsKeepWithinAHeightTheyAreGiven() {
+        show {
+            SegmentedChoice(listOf(1 to "Açık", 2 to "Koyu"), 1, {}, Modifier.height(36.dp).testTag("low"))
+            SegmentedChoice(output, 1, {}, Modifier.width(300.dp).height(70.dp).testTag("two lines"))
+        }
+        val low = compose.onNodeWithTag("low").getUnclippedBoundsInRoot()
+        listOf("Açık", "Koyu").forEach { assertTrue("$it: ${option(it)} in $low", option(it).top >= low.top && option(it).bottom <= low.bottom) }
+        val two = compose.onNodeWithTag("two lines").getUnclippedBoundsInRoot()
+        output.forEach { (_, label) -> assertTrue("$label: ${option(label)} in $two", option(label).top >= two.top && option(label).bottom <= two.bottom) }
     }
 
     @Test
