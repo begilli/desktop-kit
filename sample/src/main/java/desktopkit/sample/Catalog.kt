@@ -62,6 +62,7 @@ import desktopkit.components.MenuEntry
 import desktopkit.components.MoreButton
 import desktopkit.components.NumberField
 import desktopkit.components.OptionalNumberField
+import desktopkit.components.ScrollingText
 import desktopkit.components.SegmentedChoice
 import desktopkit.components.SelectionBar
 import desktopkit.components.SettingRow
@@ -72,6 +73,7 @@ import desktopkit.components.SwitchRow
 import desktopkit.components.TabStrip
 import desktopkit.components.ToastDuration
 import desktopkit.components.dropZone
+import desktopkit.components.rememberScrollingTextTurns
 import desktopkit.screens.PageHeader
 import desktopkit.settings.AppearanceSection
 import desktopkit.settings.DeskPreferences
@@ -313,6 +315,13 @@ private fun Structure(toasts: ToastState) {
         DeskCard(Modifier.width(240.dp), onClick = { scope.launch { toasts.show("Card clicked") } }) {
             Text("Clickable card", style = DeskTheme.type.bodyStrong, color = DeskTheme.colors.text)
             Text("Hover, focus and press it", style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textTertiary)
+        }
+        DeskCard(Modifier.width(240.dp), title = "Now playing") {
+            // names too long for the card scroll instead of ending in "…": three times round, one line after the
+            // other; a pointer over one starts it again
+            val turns = rememberScrollingTextTurns()
+            ScrollingText("Paper Boats (Live at the Harbour Hall, 2019)", style = DeskTheme.type.bodyStrong, turns = turns)
+            ScrollingText("The Quiet Rooms with the Northern Lights Ensemble", style = DeskTheme.type.labelSmall, color = DeskTheme.colors.textTertiary, turns = turns)
         }
     }
     KeyValueRow("Location", "/storage/2A1F-0C33/Music/Mavi Hat/Winter Garden/01 Night Drive.flac", mono = true, selectable = true)

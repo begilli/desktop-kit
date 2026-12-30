@@ -13,7 +13,8 @@ class Track(val title: String, val artist: String, val length: String, val artwo
 
 val tracks = listOf(
     Track("Night Drive", "Ada Ekin", "3:41", Color(0xFFE0574B)),
-    Track("Paper Boats", "The Quiet Rooms", "4:05", Color(0xFFF2B84B)),
+    // one name too long for a player's strip: there it scrolls (ScrollingText), in lists it ends in "…"
+    Track("Paper Boats (Live at the Harbour Hall, 2019)", "The Quiet Rooms", "4:05", Color(0xFFF2B84B)),
     Track("Green Line", "Lumen", "2:58", Color(0xFF59D49A)),
     Track("Blue Hour", "Sea of Glass", "5:12", Color(0xFF8AB0FF)),
     Track("Violet Static", "Kaan & The Tapes", "3:27", Color(0xFFB07AFF)),
