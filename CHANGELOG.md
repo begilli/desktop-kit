@@ -1,5 +1,104 @@
 # Değişiklikler
 
+## 2.11.0 (2026-12-30)
+
+Nağmedar 1.6.0'ın arayüz turunda uygulamanın kendi kopyalarında yapılan düzeltmelerden kite ait olanlar. Ortak
+konu: sığmayan şey sessizce kesilmesin. Sığmayan ad kayar (`ScrollingText`), ayarın açıklaması satırı uzatmak yerine
+ⓘ'nin arkasında durur (`SettingRow(info = …)`), gezinme adları büyük yazıda bütün kalır, segment seçimi sığmayınca
+alt satıra geçer. Sığan her şey eskisi gibi çizilir: var olan 70 ekran görüntüsü referansından yalnızca %200
+yazıdaki ikisi değişti, öteki 68'i piksel piksel aynı. Uygulamalar kod değişmeden derlenir (bir istisna
+aşağıda, "Dikkat"). Kod değişmeden de uygulamanın görünüşünü değiştirebilenler "görünür" diye işaretli; uygulamanın
+bakması gerekenler [MIGRATION.md](MIGRATION.md#2100dan-2110a)'de.
+
+### Yeni
+
+- **Kayan ad: `ScrollingText`.** Oynatıcı şeridinde, çalma çubuğunda ve panelde sığmayan ad "…" ile kesiliyordu;
+  artık kayar. Önce `lines` satıra iner (tam oynatıcının başlığı iki satır), o da yetmezse tek satırda kayar: başında
+  2 saniye bekler, saniyede 30 dp ile ikinci kopyasına kadar gider, üç tur atar, sonra başında durur; durduğunda devam
+  ettiği kenar yumuşar (yumuşama metnin kendisinden kesilir: cam ya da kapak renkli zeminde de doğru görünür).
+  `restartKey` değişince (aynı sanatçının sıradaki parçası: yazı aynı, adlandırdığı şey başka) ve `running` yeniden
+  doğru olunca baştan başlar; `running = false` iken (duraklatılmış oynatıcı) başında durur. İmleç üstündeyken, ya da
+  içinde durduğu satırın üstündeyken (`hovered`), dururken de kayar ve 300 ms'de başlar; imleç ayrılınca başa döner.
+  Aynı `rememberScrollingTextTurns()`'ü alan satırlar (başlık ve altındaki sanatçı) aynı anda değil, sırayla kayar.
+  "Animasyonları kaldır" açıkken hiçbir şey kaymaz: metin satırlarına iner ve "…" ile biter. TalkBack metnin tamamını
+  tek parça okur. `ExpandablePlayer` içinde açık oynatıcının altında kalan şeridin metinleri ve şeridin sayfadaki
+  kopyası durur, tam oynatıcının metni sayfa yerine oturunca başlar. Liste ve tablo satırları için değildir: orada
+  aynı anda kayan çok satır gürültü olur, onlar "…" ile bitmeye devam eder.
+- **Açıklama ⓘ'nin arkasında: `SettingRow(info = …)`, `InfoButton`, `InfoText`.** Satır başlığını, durumunu
+  (`subtitle`: "Şu an: 4 sn") ve denetimini söyler; açıklanması gereken şey satırdaki ⓘ ile satırın altında açılır.
+  Başta kapalıdır; açık olup olmadığı süreç yeniden başlayınca korunur. Denetim etiketin yanındayken ⓘ etiketi izler;
+  denetim etiketin altına indiğinde (telefon) etiket satırının sonunda, denetimsiz satırda satırın sonunda durur ve
+  işareti çevresindeki satırların bittiği yerde biter. ⓘ yerini etiketten alır, ama hiçbir sözcüğü bölecek kadar
+  değil; içine sığdığı satırı yükseltmez (ⓘ'li ve ⓘ'siz satırlar aynı boyda). Düğme neyi açıkladığını söyler
+  ("Çapraz geçiş: açıklama"), durumu "Gizli" ya da "Gösteriliyor" diye okunur, TalkBack'in genişlet ve daralt
+  eylemleri vardır; Tab ile denetimden önce gelir, Enter açar; hedefi dokunmatikte 48 dp, fareyle 28 dp. Metin kendi
+  sakin kutusunda durur (yükseltilmiş yüzey ve ince çizgi: koyu kartta ton, açık kartta çizgi ayırır). Bir kartın
+  başlığı ya da uygulamanın kendi satırı için `InfoButton` ve `InfoText` ayrıca da kullanılır.
+- **Bilgi satırı ve dosya yolu: `PartsText`, `PathText`.** `PartsText(listOf("Hafta içi", "07:30–09:00", "1 sa 30 dk"))`
+  parçaları noktalarla tek satıra yazar; sığmayınca satır iki parçanın arasından kırılır ve oradaki nokta gider:
+  hiçbir satır noktayla başlamaz ya da bitmez, bir saat, süre ya da boyut ikiye bölünmez. `PathText` bir dosya yolunu
+  iki satıra (`maxLines`) sığana kadar baştaki klasörlerini bırakarak gösterir ("…/Gece Yolcusu/07 Şafak.opus");
+  dosyanın adı her zaman bütündür. İkisi de kararını kendi genişliğine bakarak verir (`BoxWithConstraints`): içeriğine
+  bağlı olmayan bir genişlik isterler (`weight`, `fillMaxWidth`).
+- **`SegmentedChoice(squeeze = true)`.** Genişliği az farkla kaçıran seçenekler (dar telefonda üç seçenek) alt
+  satıra geçmek yerine, etiketlerinin yanında 12 yerine 8 dp boşlukla tek satırda kalır; öyle de sığmayanlar alt
+  satıra geçer.
+- **`DeskButton(edge = …)`.** Düz düğmenin kenarı için renk: `borderStrong`'un altındaki zeminden ayrılmadığı yerde
+  (renkli kart, şerit).
+
+### Sığmayınca (görünür)
+
+Bunlar yalnızca bir şeyin sığmadığı yerde görünür; sığan etiket ve seçenek eskisiyle piksel piksel aynı çizilir.
+
+- **Gezinme adları büyük yazıda** (görünür): %200 yazıda telefonun alt çubuğu "Ana s…", "Belge…", "Daha …", kenar
+  çubuğu "Son kullanıla…" diyordu.
+  - Alt çubuk ve ray: etiketler sistemin yazı boyuyla kendi boylarının en çok 1,3 katına kadar büyür, o da en uzunları
+    bütün kaldığı sürece; hepsi aynı boydadır. Yer daha da azsa kitin en küçük yazısına (11) kadar küçülür, daha
+    küçülmez. Öyle de sığmayan etiket eskisi gibi "…" ile biter ve ötekileri küçültmez.
+  - Ray: iki sözcüklü ad ikinci satıra iner ("Çalma", altında "listeleri"). Bu olağan yazı boyunda da böyledir:
+    raya sığmayan iki sözcüklü etiket artık kesilmez.
+  - Kenar çubuğu: ad kesilmeden önce ikinci satıra iner. Çubuk açılıp kapanırken tek satırda kalır, satırlar
+    zıplamaz. Bu da olağan yazı boyunda geçerlidir: çubuğa sığmayan çok sözcüklü ad iki satır olur.
+  - İkinci satıra yalnızca sözcüklerin arasından geçilir: tek başına yerinden geniş bir sözcük tek satırda kalır ve
+    "…" ile biter, ortasından bölünmez.
+  - Kenar çubuğunda ve rayda sığmayan girişler (büyük yazı, kısa pencere) iki girişin arasından kesilmek yerine alt
+    uçta çubuğun rengine doğru solar: aşağıda daha fazlası olduğu görünür.
+
+  Değişen iki referans: `a11y-phone-text-200` (alt çubuğun etiketleri bütün) ve `a11y-dex-text-200`
+  ("Son kullanılanlar" iki satırda). Yeni: `expanded-rail-text-200-dark`, `large-short-touch-text-150-dark`.
+- **`SegmentedChoice` alt satıra geçer** (görünür): yan yana sığmayan seçenekler sıkışıp "…" ile kesiliyordu. Artık
+  gerektiği kadar satıra dizilir: sırayla, satırlara olabildiğince eşit (dört seçenek üç ve bir değil, iki ve iki),
+  her satır genişliği doldurur; genişliğin tamamından uzun bir etiket kendi seçeneğinin içinde ikinci satıra iner.
+  Denetim bu durumda satırının genişliğini alır ve yükselir; `SettingRow` içinde eskisi gibi etiketin altına iner.
+  Yeni referanslar: `narrow-choices-phone-dark`, `narrow-choices-phone-text-200-dark`.
+
+### Dikkat
+
+- **`SettingRow`:** `control`'ün önüne `info` geldi (2.8.0'da `onClick`'in geldiği gibi). Denetimi sondaki lambda ile
+  ya da adıyla veren çağrılar aynen derlenir; `onClick`'ten sonra `control`'ü sırasıyla veren bir çağrı varsa adını
+  yaz.
+- `SegmentedChoice` ve `DeskButton` sona varsayılanlı birer parametre aldı (`squeeze`, `edge`). 2.10.0'a karşı
+  derlenmiş başka bir modül (kitaplık) yeniden derlenmelidir.
+- Seçenekleri alt satıra geçen bir `SegmentedChoice` birden çok satır yüksekliğindedir. Yüksekliğini uygulama
+  veriyorsa (`Modifier.height`) satırlar o yüksekliğe sıkışır: yüksekliği serbest bırak.
+
+### Örnek uygulama
+
+Oynatıcı şeridi, tam oynatıcı ve çalma çubuğu adları `ScrollingText` ile gösterir (ikinci örnek parçanın adı şeride
+sığmayacak kadar uzun). "Components" sayfasında: "Now playing" kartı (sırayla kayan iki satır), "Recording" kartı
+(`PartsText`, `PathText`), telefonda alt satıra geçen altı seçenekli bir `SegmentedChoice`, açıklaması ⓘ'nin
+arkasında duran bir "Crossfade" ayarı.
+
+### Testler
+
+`ScrollingTextRulesTest`, `ScrollingTextTest` (bekleme, üç tur, durma, yeniden başlama, imleç, satırların sırası, iki
+satır, "Animasyonları kaldır", TalkBack) ve `ScrollingTextInPlayerTest`; `SettingRowInfoTest` (açma ve kapama, durum,
+yerleşim, telefonda sözcüğün bölünmemesi, hedefin satırdan taşan kısmı, Tab sırası, geri yükleme); `NavLabelsTest` (alt çubuk,
+ray ve kenar çubuğu olağan boyda, %150'de ve %200'de; en küçük boy; sözcüğün bölünmemesi; alt uçtaki solma);
+`SegmentLinesTest` ve `SegmentedChoiceLinesTest`; `PartLinesTest` ve `PartsTextTest`. Ekran görüntüleri:
+`scrolling-text-dark`, `scrolling-text-light`, `setting-info-phone-dark`, `setting-info-dex-light` ve yukarıda adı
+geçen dördü.
+
 ## 2.10.0 (2026-11-23)
 
 İki iş: kitin kod düzenleyicisi (`CodeEditor`) ve alt menüler (`MenuEntry.Submenu`). Düzenleyicinin ilk kullanıcısı
@@ -186,7 +285,7 @@ Tasarım standardının denetimi ("Desktop Kit Tasarım Standardı" belgesinin s
 istedikleri (`docs/KIT-ISTEKLERI.md`), tek sürümde: DeskMail'in 23 maddesinin hepsi, denetimin yedi yüksek bulgusunun
 hepsi ve orta ve düşük bulguların çoğu (kalanlar denetim bölümünün sonunda). 2.6.0 ve 2.7.0 yayımlanmadı; ikiye bölünmüş iş burada
 birleşti. Uygulamalar çoğunlukla kod değişmeden derlenir; görünüşte ve klavyede değişenler ve dikkat isteyen birkaç
-imza [MIGRATION.md](MIGRATION.md#250den-280a)'de. Kod değişmeden de uygulamanın görünüşünü ya da klavyesini
+imza [MIGRATION.md](MIGRATION.md#250dan-280a)'de. Kod değişmeden de uygulamanın görünüşünü ya da klavyesini
 değiştirenler aşağıda "görünür" diye işaretli.
 
 ### Hatalar
