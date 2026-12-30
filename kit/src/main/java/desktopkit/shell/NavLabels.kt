@@ -13,15 +13,16 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import desktopkit.theme.DeskType
 
-/** How far the labels of the bottom bar and the rail grow with the system's text size, as Android's own bars cap theirs. */
+/** How far the labels of the bottom bar and the rail grow with the system's text size: the room of an entry does not grow with it. */
 internal const val NAV_LABEL_MAX_SCALE = 1.3f
 
 /**
- * The smallest a label gets where a window leaves its entry too little room, as a share of its own size; what is
- * longer still ends in "…".
+ * The smallest a label gets where a window leaves its entry too little room: the kit's smallest text (DESIGN.md: no
+ * text is under the pointer set's caption). What is longer still ends in "…".
  */
-internal const val NAV_LABEL_MIN_SCALE = 0.75f
+internal val NavLabelMin: Dp get() = DeskType.Pointer.caption.fontSize.value.dp
 
 /** The widths of [texts] in [style] at the system's normal text size. */
 @Composable
@@ -37,8 +38,9 @@ internal fun rememberWidths(texts: List<String>, style: TextStyle): List<Dp> {
 /**
  * [style] for the [labels] of a bar's entries, [room] wide each: they grow with the system's text size up to
  * [NAV_LABEL_MAX_SCALE] and no further than the longest one stays whole, all of them alike (at a large text size the
- * bar said "Ana s…", "Belge…", "Daha …"). [wraps]: a label goes on a second line between its words, so only its words
- * need the room. [heaviest]: the weight a label is drawn in at its widest (the chosen entry's), if not [style]'s own.
+ * bar said "Ana s…", "Belge…", "Daha …"); where the room is less still they come down as far as [NavLabelMin].
+ * [wraps]: a label goes on a second line between its words, so only its words need the room. [heaviest]: the weight
+ * a label is drawn in at its widest (the chosen entry's), if not [style]'s own.
  *
  * Where the labels fit at the size the system asks for, [style] comes back as it is: nothing changes for them.
  */
@@ -63,13 +65,13 @@ internal fun rememberNavLabelStyle(labels: List<String>, style: TextStyle, room:
 
 /**
  * The labels' size: [asked] by the system's text size, at most [NAV_LABEL_MAX_SCALE] times [base], and the widest of
- * them ([widths], at [base]) within [room]; never under [NAV_LABEL_MIN_SCALE] of [base], unless [asked] itself is.
- * A label that has no room even at the smallest size is left out of the reckoning: it ends in "…", and the others
- * are not made small for it.
+ * them ([widths], at [base]) within [room]; never under [smallest] (the kit's smallest text), unless [base] or
+ * [asked] itself is. A label that has no room even at the smallest size is left out of the reckoning: it ends in
+ * "…", and the others are not made small for it.
  */
-internal fun navLabelSize(asked: Dp, base: Dp, widths: List<Dp>, room: Dp): Dp {
+internal fun navLabelSize(asked: Dp, base: Dp, widths: List<Dp>, room: Dp, smallest: Dp = NavLabelMin): Dp {
     val cap = minOf(asked, base * NAV_LABEL_MAX_SCALE)
-    val floor = minOf(asked, base * NAV_LABEL_MIN_SCALE)
+    val floor = minOf(asked, base, smallest)
     val widest = widths.filter { it * (floor / base) <= room }.maxOrNull() ?: return cap
     val fits = if (widest > 0.dp) base * (room / widest) else cap
     return minOf(cap, fits).coerceAtLeast(floor)

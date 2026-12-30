@@ -135,10 +135,21 @@ class NavLabelsTest {
         assertTrue("larger than normal, within the cap: $drawn dp", drawn > 12f && drawn <= 12f * NAV_LABEL_MAX_SCALE + 0.01f)
     }
 
-    /** A narrow split-screen window. */
+    /**
+     * A narrow split-screen window: five entries of 52 dp. No label is made smaller than the kit's smallest text to
+     * fit; those with no room end in "…" as they did (with more of their letters), and a short one is whole.
+     */
     @Test @Config(qualifiers = "tr-w260dp-h780dp-xhdpi")
-    fun theBottomBarsLabelsAreWholeInANarrowWindow() {
-        bottomBar(2f)
+    fun inANarrowWindowNoLabelIsSmallerThanTheSmallestText() {
+        shell(WidthClass.Compact, 2f)
+        val labels = labels()
+        assertEquals(setOf("Ana sayfa", "Belgeler", "Müzik", "Videolar", "Daha fazla"), labels.keys)
+        val sizes = labels.values.map { it.layoutInput.style.fontSize.value * 2f }.toSet()
+        assertEquals("all alike: $sizes", 1, sizes.size)
+        assertTrue("$sizes", sizes.single() >= 11f && sizes.single() <= 12f * NAV_LABEL_MAX_SCALE + 0.01f)
+        assertWhole("Müzik", labels.getValue("Müzik"))
+        assertTrue(labels.getValue("Daha fazla").isLineEllipsized(0))
+        labels.values.forEach { assertEquals(1, it.lineCount) }
     }
 
     @Test @Config(qualifiers = "tr-w1000dp-h800dp-mdpi")
@@ -215,20 +226,31 @@ class NavLabelsTest {
         assertEquals(12.dp * NAV_LABEL_MAX_SCALE, navLabelSize(asked = 24.dp, base = 12.dp, widths, room = 86.dp))
         assertEquals(13.2f, navLabelSize(asked = 24.dp, base = 12.dp, widths, room = 66.dp).value, 0.01f)
         assertEquals("smaller than normal when asked", 10.dp, navLabelSize(asked = 10.dp, base = 12.dp, widths, room = 86.dp))
-        // too little room: smaller, but no smaller than three quarters of its size
-        assertEquals(10.dp, navLabelSize(asked = 12.dp, base = 12.dp, widths, room = 50.dp))
-        assertEquals(9.dp, navLabelSize(asked = 12.dp, base = 12.dp, widths, room = 45.dp))
-        assertEquals("the floor never raises what was asked", 8.dp, navLabelSize(asked = 8.dp, base = 12.dp, widths, room = 20.dp))
+        // a little too little room: a little smaller
+        assertEquals(11.6f, navLabelSize(asked = 12.dp, base = 12.dp, widths, room = 58.dp).value, 0.01f)
+        assertEquals(11.6f, navLabelSize(asked = 24.dp, base = 12.dp, widths, room = 58.dp).value, 0.01f)
+    }
+
+    /** The kit's smallest text is 11: a label is not made smaller than that, whatever the room. */
+    @Test
+    fun aLabelIsNeverSmallerThanTheKitsSmallestText() {
+        assertEquals(11.dp, NavLabelMin)
+        // 60 dp at 12 is 55 dp at 11: that fits in 56, so the labels come down to 11.2
+        assertEquals(11.2f, navLabelSize(asked = 12.dp, base = 12.dp, listOf(40.dp, 60.dp), room = 56.dp).value, 0.01f)
+        // in 54 it does not fit even at 11: it ends in "…", and the other keeps its size
+        assertEquals(12.dp, navLabelSize(asked = 12.dp, base = 12.dp, listOf(40.dp, 60.dp), room = 54.dp))
+        // a pointer's caption is the smallest text already: it is not made smaller
+        assertEquals(11.dp, navLabelSize(asked = 11.dp, base = 11.dp, listOf(40.dp, 60.dp), room = 58.dp))
+        assertEquals("the floor never raises what was asked", 8.dp, navLabelSize(asked = 8.dp, base = 12.dp, listOf(40.dp, 60.dp), room = 20.dp))
     }
 
     /** A label with no room even at the smallest size ends in "…"; the others are not made small for it. */
     @Test
     fun aLabelThatCannotFitDoesNotShrinkTheOthers() {
-        // 200 dp wide: 150 dp at three quarters, in 80 dp of room
         assertEquals(12.dp, navLabelSize(asked = 12.dp, base = 12.dp, listOf(40.dp, 60.dp, 200.dp), room = 80.dp))
         assertEquals(12.dp * NAV_LABEL_MAX_SCALE, navLabelSize(asked = 24.dp, base = 12.dp, listOf(40.dp, 60.dp, 200.dp), room = 80.dp))
-        // 100 dp wide: 75 dp at three quarters fits, so all of them come down to it
-        assertEquals(9.6f, navLabelSize(asked = 12.dp, base = 12.dp, listOf(40.dp, 60.dp, 100.dp), room = 80.dp).value, 0.01f)
+        // 84 dp wide: 77 dp at 11 fits in 80, so all of them come down to it
+        assertEquals(11.43f, navLabelSize(asked = 12.dp, base = 12.dp, listOf(40.dp, 60.dp, 84.dp), room = 80.dp).value, 0.01f)
         // none fits: as asked, within the cap
         assertEquals(12.dp, navLabelSize(asked = 12.dp, base = 12.dp, listOf(200.dp), room = 80.dp))
         assertEquals(12.dp, navLabelSize(asked = 12.dp, base = 12.dp, emptyList(), room = 80.dp))
@@ -244,7 +266,9 @@ class NavLabelsTest {
             DesktopKitTheme(themeMode = ThemeMode.Dark, inputMode = InputMode.Touch) {
                 given = DeskTheme.type.caption
                 fitting = rememberNavLabelStyle(listOf("Müzik", "Daha fazla"), given, room = 86.dp, heaviest = FontWeight.Medium)
-                squeezed = rememberNavLabelStyle(listOf("Müzik", "Daha fazla"), given, room = 52.dp, heaviest = FontWeight.Medium)
+                // a little less room than the longer one takes: it comes down a little (12 → 11.4)
+                val longer = rememberWidths(listOf("Daha fazla"), given.copy(fontWeight = FontWeight.Medium)).single()
+                squeezed = rememberNavLabelStyle(listOf("Müzik", "Daha fazla"), given, room = longer * 0.95f, heaviest = FontWeight.Medium)
             }
         }
         compose.waitForIdle()
