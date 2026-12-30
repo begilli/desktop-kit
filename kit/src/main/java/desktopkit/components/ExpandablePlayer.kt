@@ -302,7 +302,11 @@ fun ExpandablePlayer(
                 scope.launch { state.expand() }
             },
     ) {
-        MiniSwipeArea(onPrevious, onNext) { mini() }
+        // a ScrollingText in the strip keeps still while the sheet, which starts with the same strip, is out over it
+        val covered by remember(state) { derivedStateOf { state.progress > SHEET_OUT || state.targetValue == PlayerValue.Expanded } }
+        CompositionLocalProvider(LocalScrollingTextStill provides { covered }) {
+            MiniSwipeArea(onPrevious, onNext) { mini() }
+        }
     }
 
     if (host != null) {
@@ -382,7 +386,8 @@ private fun PlayerSheet(
             Box(Modifier.matchParentSize().graphicsLayer { alpha = state.progress }.background(colors.background))
             // the strip's controls, fading out over the first quarter of the way; gone (not touched, not read
             // out) once they are, back just before the way down needs them
-            CompositionLocalProvider(LocalPlayerFlight provides flight, LocalPlayerSide provides PlayerSide.Mini) {
+            // (a ScrollingText in this copy of the strip keeps still: it is only there on the way)
+            CompositionLocalProvider(LocalPlayerFlight provides flight, LocalPlayerSide provides PlayerSide.Mini, LocalScrollingTextStill provides { true }) {
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -395,7 +400,9 @@ private fun PlayerSheet(
                         },
                 ) { mini() }
             }
-            CompositionLocalProvider(LocalPlayerFlight provides flight, LocalPlayerSide provides PlayerSide.Full) {
+            // a ScrollingText in the full player starts once the sheet is up, not while it rises or sinks
+            val up by remember(state) { derivedStateOf { state.progress >= 1f } }
+            CompositionLocalProvider(LocalPlayerFlight provides flight, LocalPlayerSide provides PlayerSide.Full, LocalScrollingTextStill provides { !up }) {
                 Box(
                     Modifier
                         .fillMaxSize()
