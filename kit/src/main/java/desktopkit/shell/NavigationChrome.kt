@@ -18,6 +18,7 @@ import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -81,6 +82,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -106,6 +108,7 @@ import desktopkit.components.SectionCaption
 import desktopkit.components.VerticalRule
 import desktopkit.components.animateInteractionColor
 import desktopkit.components.collectState
+import desktopkit.components.fadingFoot
 import desktopkit.components.deskClickable
 import desktopkit.components.focusRing
 import desktopkit.components.pressScale
@@ -239,25 +242,34 @@ fun BottomNavBar(
     // in the phone's shell the bar lies on the shell's one bottom glass
     Column(modifier.fillMaxWidth().glass(DeskGlass.chrome(colors, GlassThickness.Regular), enabled = LocalShellBottomGlass.current == null)) {
         HorizontalRule()
-        // the bar's height, or more with large text (the labels keep their lines whole)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .semantics { paneTitle = label }
-                .selectableGroup(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            items.forEach { item ->
-                BottomBarItem(item, selected = item.route == marked, badge = badgeOf(item, iconBadges, spec, NavKind.BottomBar),
-                    menu = entriesOf(navMenu, item), onClick = { onSelect(item.route) })
+        BoxWithConstraints {
+            // the labels grow with the system's text size only as far as the longest one stays whole, all alike
+            val labelStyle = rememberNavLabelStyle(
+                items.map { it.shortLabel }, DeskTheme.type.caption, maxWidth / items.size.coerceAtLeast(1) - LABEL_GAP, heaviest = FontWeight.Medium,
+            )
+            // the bar's height, or more with large text (the labels keep their lines whole)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .semantics { paneTitle = label }
+                    .selectableGroup(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                items.forEach { item ->
+                    BottomBarItem(item, selected = item.route == marked, badge = badgeOf(item, iconBadges, spec, NavKind.BottomBar),
+                        menu = entriesOf(navMenu, item), labelStyle = labelStyle, onClick = { onSelect(item.route) })
+                }
             }
         }
     }
 }
 
+/** Between two labels of the bottom bar, at the least. */
+private val LABEL_GAP = 4.dp
+
 @Composable
-private fun RowScope.BottomBarItem(item: NavItem, selected: Boolean, badge: NavIconBadge?, menu: List<MenuEntry>, onClick: () -> Unit) {
+private fun RowScope.BottomBarItem(item: NavItem, selected: Boolean, badge: NavIconBadge?, menu: List<MenuEntry>, labelStyle: TextStyle, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val menuState = remember { EntryMenu() }
     val state = interaction.collectState()
@@ -285,7 +297,7 @@ private fun RowScope.BottomBarItem(item: NavItem, selected: Boolean, badge: NavI
         Spacer(Modifier.height(4.dp))
         Text(
             text = item.shortLabel,
-            style = if (selected) DeskTheme.type.caption.copy(fontWeight = FontWeight.Medium) else DeskTheme.type.caption,
+            style = if (selected) labelStyle.copy(fontWeight = FontWeight.Medium) else labelStyle,
             color = labelColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -354,6 +366,9 @@ fun NavRail(
     val main = spec.railRoutes.mapNotNull(spec::item)
     val footer = listOfNotNull(if (spec.overflow(NavKind.Rail).isEmpty()) null else moreItem(), spec.footer?.takeIf { NavKind.Rail in it.showIn })
     val marked = spec.marked(NavKind.Rail, currentRoute)
+    // the labels stay whole at every text size: a name of two words goes on a second line, and they grow with the
+    // system's text size only as far as their longest word has room
+    val labelStyle = rememberNavLabelStyle((main + footer).map { it.shortLabel }, DeskTheme.type.caption, dimens.railWidth - RAIL_LABEL_PADDING * 2, wraps = true)
     Row(modifier.fillMaxHeight()) {
         Column(
             modifier = Modifier
@@ -369,24 +384,29 @@ fun NavRail(
             if (action != null) {
                 Box(Modifier.padding(top = dimens.gapXs, bottom = dimens.gapS)) { action() }
             }
+            // more entries than fit (large text, a short window) fade out over the foot instead of ending cut
+            val entries = rememberScrollState()
             Column(
-                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).selectableGroup(),
+                modifier = Modifier.weight(1f).fadingFoot(entries, dimens.navItemHeight, colors.chrome).verticalScroll(entries).selectableGroup(),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 main.forEach { item ->
-                    RailItem(item, item.route == marked, navDrop, badgeOf(item, iconBadges, spec, NavKind.Rail), entriesOf(navMenu, item)) { onSelect(item.route) }
+                    RailItem(item, item.route == marked, navDrop, badgeOf(item, iconBadges, spec, NavKind.Rail), entriesOf(navMenu, item), labelStyle) { onSelect(item.route) }
                 }
             }
             footer.forEach { item ->
-                RailItem(item, item.route == marked, navDrop, badgeOf(item, iconBadges, spec, NavKind.Rail), entriesOf(navMenu, item)) { onSelect(item.route) }
+                RailItem(item, item.route == marked, navDrop, badgeOf(item, iconBadges, spec, NavKind.Rail), entriesOf(navMenu, item), labelStyle) { onSelect(item.route) }
             }
         }
         VerticalRule(Modifier.fillMaxHeight())
     }
 }
 
+/** Beside a label of the rail. */
+private val RAIL_LABEL_PADDING = 4.dp
+
 @Composable
-private fun RailItem(item: NavItem, selected: Boolean, navDrop: NavDrop?, badge: NavIconBadge?, menu: List<MenuEntry>, onClick: () -> Unit) {
+private fun RailItem(item: NavItem, selected: Boolean, navDrop: NavDrop?, badge: NavIconBadge?, menu: List<MenuEntry>, labelStyle: TextStyle, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val menuState = remember { EntryMenu() }
     val state = interaction.collectState()
@@ -415,12 +435,12 @@ private fun RailItem(item: NavItem, selected: Boolean, navDrop: NavDrop?, badge:
         Spacer(Modifier.height(2.dp))
         Text(
             text = item.shortLabel,
-            style = DeskTheme.type.caption,
+            style = labelStyle,
             color = labelColor,
             textAlign = TextAlign.Center,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 4.dp).badgeSemantics(item.shortLabel, badge),
+            modifier = Modifier.padding(horizontal = RAIL_LABEL_PADDING).then(rememberWholeWords(item.shortLabel, labelStyle)).badgeSemantics(item.shortLabel, badge),
         )
     }
 }
@@ -473,10 +493,13 @@ fun Sidebar(
                     action(collapsed)
                 }
             }
+            // more entries than fit (large text, a short window) fade out over the foot instead of ending cut
+            val entries = rememberScrollState()
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .verticalScroll(rememberScrollState())
+                    .fadingFoot(entries, dimens.navItemHeight, colors.chrome)
+                    .verticalScroll(entries)
                     .padding(horizontal = inset, vertical = dimens.gapS)
                     .selectableGroup(),
             ) {
@@ -594,9 +617,11 @@ private fun SidebarItem(item: NavItem, selected: Boolean, collapsed: Boolean, ba
                         text = item.label,
                         style = if (selected) DeskTheme.type.bodyStrong else DeskTheme.type.body,
                         color = labelColor,
-                        maxLines = 1,
+                        // a name too long for the sidebar (large text) goes on a second line before it is cut, between
+                        // its words only; on one while the sidebar moves, so that no row jumps
+                        maxLines = if (open < 1f) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).then(rememberWholeWords(item.label, DeskTheme.type.bodyStrong)),
                     )
                     if (badge != null) Text(badge, style = DeskTheme.type.caption, color = colors.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
